@@ -91,19 +91,25 @@ export const RegisterPage: React.FC = () => {
 
   if (isRegistered) {
     return (
-      <div className="mx-auto max-w-md py-12 px-4">
-        <Card className="border-border shadow-md text-center p-6">
-          <CardHeader>
-            <div className="mx-auto mb-2 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-500">
-              <CheckCircle2 className="h-6 w-6" />
+      <div className="mx-auto max-w-md py-14 px-4 sm:px-6">
+        <Card className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/95 shadow-[0_1px_3px_rgba(0,0,0,0.04),0_12px_32px_rgba(0,0,0,0.06)] dark:shadow-[0_1px_3px_rgba(0,0,0,0.4),0_12px_32px_rgba(0,0,0,0.3)] backdrop-blur-xl text-center p-6">
+          <div
+            className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-status-verified/50 to-transparent"
+            aria-hidden="true"
+          />
+          <CardHeader className="pt-6 pb-4">
+            <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-status-verified/10 text-status-verified border border-status-verified/20 shadow-xs">
+              <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
             </div>
-            <CardTitle className="font-display text-2xl">Account Created Successfully</CardTitle>
-            <CardDescription>
+            <CardTitle className="font-display text-2xl tracking-tight text-foreground">
+              Account Created Successfully
+            </CardTitle>
+            <CardDescription className="text-xs sm:text-sm text-muted-foreground mt-1">
               Your account has been registered. You can now log in to access your credential workspace.
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <Button onClick={() => navigate('/login')} className="w-full">
+          <CardContent className="space-y-4 pb-4">
+            <Button onClick={() => navigate('/login')} className="w-full font-semibold h-10 min-h-[40px] text-sm">
               Proceed to Login
             </Button>
           </CardContent>
@@ -113,27 +119,35 @@ export const RegisterPage: React.FC = () => {
   }
 
   return (
-    <div className="mx-auto max-w-md py-12 px-4">
-      <Card className="border-border shadow-md">
-        <CardHeader>
-          <div className="mb-2 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary border border-primary/20">
-            <UserPlus className="h-5 w-5" />
+    <div className="mx-auto max-w-md py-14 px-4 sm:px-6">
+      <Card className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/95 shadow-[0_1px_3px_rgba(0,0,0,0.04),0_12px_32px_rgba(0,0,0,0.06)] dark:shadow-[0_1px_3px_rgba(0,0,0,0.4),0_12px_32px_rgba(0,0,0,0.3)] backdrop-blur-xl">
+        {/* Luminous top highlight line */}
+        <div
+          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"
+          aria-hidden="true"
+        />
+
+        <CardHeader className="pt-8 pb-4 text-center sm:text-left">
+          <div className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary border border-primary/20 shadow-xs">
+            <UserPlus className="h-5 w-5" aria-hidden="true" />
           </div>
-          <CardTitle className="font-display text-2xl">Create Account</CardTitle>
-          <CardDescription>
+          <CardTitle className="font-display text-2xl tracking-tight text-foreground">Create Account</CardTitle>
+          <CardDescription className="text-xs sm:text-sm text-muted-foreground mt-1">
             Join SSD-CVE to manage, issue, or verify verifiable digital credentials.
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="pb-8">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             {apiError && (
-              <Alert variant="destructive">
+              <Alert variant="destructive" className="mb-4">
                 <AlertDescription>{apiError}</AlertDescription>
               </Alert>
             )}
 
-            <div className="space-y-2">
-              <Label htmlFor="fullName">Full Name</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="fullName" className="text-xs font-semibold text-foreground">
+                Full Name
+              </Label>
               <Input
                 id="fullName"
                 type="text"
@@ -141,13 +155,20 @@ export const RegisterPage: React.FC = () => {
                 autoComplete="name"
                 aria-describedby={errors.fullName ? 'fullName-error' : undefined}
                 aria-invalid={!!errors.fullName}
+                className="h-10 text-sm"
                 {...register('fullName')}
               />
-              {errors.fullName && <p id="fullName-error" role="alert" className="text-xs text-destructive">{errors.fullName.message}</p>}
+              {errors.fullName && (
+                <p id="fullName-error" role="alert" className="text-xs text-destructive font-medium">
+                  {errors.fullName.message}
+                </p>
+              )}
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="email">Email Address</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="email" className="text-xs font-semibold text-foreground">
+                Email Address
+              </Label>
               <Input
                 id="email"
                 type="email"
@@ -155,13 +176,20 @@ export const RegisterPage: React.FC = () => {
                 autoComplete="email"
                 aria-describedby={errors.email ? 'email-error' : undefined}
                 aria-invalid={!!errors.email}
+                className="h-10 text-sm"
                 {...register('email')}
               />
-              {errors.email && <p id="email-error" role="alert" className="text-xs text-destructive">{errors.email.message}</p>}
+              {errors.email && (
+                <p id="email-error" role="alert" className="text-xs text-destructive font-medium">
+                  {errors.email.message}
+                </p>
+              )}
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="password">Password (8–72 characters)</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="password" className="text-xs font-semibold text-foreground">
+                Password (8–72 characters)
+              </Label>
               <Input
                 id="password"
                 type="password"
@@ -169,50 +197,61 @@ export const RegisterPage: React.FC = () => {
                 autoComplete="new-password"
                 aria-describedby={errors.password ? 'password-error' : undefined}
                 aria-invalid={!!errors.password}
+                className="h-10 text-sm"
                 {...register('password')}
               />
-              {errors.password && <p id="password-error" role="alert" className="text-xs text-destructive">{errors.password.message}</p>}
+              {errors.password && (
+                <p id="password-error" role="alert" className="text-xs text-destructive font-medium">
+                  {errors.password.message}
+                </p>
+              )}
 
               {/* Password Strength Meter */}
               {passwordValue && (
                 <div className="space-y-1.5 pt-1">
                   <div className="flex items-center justify-between text-xs text-muted-foreground">
                     <span>Password Strength:</span>
-                    <span className="font-medium text-foreground">{strengthInfo.label}</span>
+                    <span className="font-semibold text-foreground">{strengthInfo.label}</span>
                   </div>
                   <div className="grid grid-cols-5 gap-1.5 h-1.5 w-full bg-muted rounded-full overflow-hidden">
-                    <div className={`h-full ${strength >= 1 ? strengthInfo.color : 'bg-transparent'}`} />
-                    <div className={`h-full ${strength >= 2 ? strengthInfo.color : 'bg-transparent'}`} />
-                    <div className={`h-full ${strength >= 3 ? strengthInfo.color : 'bg-transparent'}`} />
-                    <div className={`h-full ${strength >= 4 ? strengthInfo.color : 'bg-transparent'}`} />
-                    <div className={`h-full ${strength >= 5 ? strengthInfo.color : 'bg-transparent'}`} />
+                    <div className={`h-full transition-colors ${strength >= 1 ? strengthInfo.color : 'bg-transparent'}`} />
+                    <div className={`h-full transition-colors ${strength >= 2 ? strengthInfo.color : 'bg-transparent'}`} />
+                    <div className={`h-full transition-colors ${strength >= 3 ? strengthInfo.color : 'bg-transparent'}`} />
+                    <div className={`h-full transition-colors ${strength >= 4 ? strengthInfo.color : 'bg-transparent'}`} />
+                    <div className={`h-full transition-colors ${strength >= 5 ? strengthInfo.color : 'bg-transparent'}`} />
                   </div>
                 </div>
               )}
             </div>
 
             {/* Role & Promotion Hint */}
-            <div className="rounded-lg bg-muted/60 p-3 text-xs text-muted-foreground flex items-start gap-2.5 border border-border/60">
-              <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+            <div className="rounded-xl bg-muted/60 p-3 text-xs text-muted-foreground flex items-start gap-2.5 border border-border/70">
+              <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
               <span>
                 New users start with a default role (<strong className="text-foreground">HOLDER</strong>). To issue credentials on behalf of an institution, an administrator can promote your account to <strong className="text-foreground">ISSUER</strong>.
               </span>
             </div>
 
-            <Button type="submit" className="w-full font-semibold" disabled={isSubmitting}>
-              {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
+            <Button type="submit" className="w-full font-semibold h-10 min-h-[40px] text-sm gap-2 mt-2" disabled={isSubmitting}>
+              {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
               Create Account
             </Button>
           </form>
 
-          <p className="mt-5 text-center text-sm text-muted-foreground">
+          <p className="mt-6 text-center text-xs text-muted-foreground">
             Already have an account?{' '}
-            <Link to="/login" className="font-semibold text-primary underline-offset-4 hover:underline">
+            <Link to="/login" className="font-semibold text-primary underline-offset-4 hover:underline transition-colors">
               Sign in
             </Link>
           </p>
         </CardContent>
       </Card>
+
+      {/* Cryptographic Trust Footer */}
+      <div className="mt-8 flex items-center justify-center gap-2 text-xs text-muted-foreground">
+        <span className="w-1.5 h-1.5 rounded-full bg-status-verified" aria-hidden="true" />
+        <span>Tamper-evident verifiable credentials</span>
+      </div>
     </div>
   );
 };

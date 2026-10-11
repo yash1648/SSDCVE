@@ -71,12 +71,18 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         onClick={() => !disabled && inputRef.current?.click()}
-        className={`border-2 border-dashed rounded-xl p-8 text-center transition-all cursor-pointer flex flex-col items-center justify-center ${
+        className={`relative overflow-hidden border-2 border-dashed rounded-2xl p-8 sm:p-10 text-center transition-all cursor-pointer flex flex-col items-center justify-center ${
           isDragOver
-            ? 'border-primary bg-primary/5 scale-[0.99]'
-            : 'border-border/80 hover:border-primary/50 hover:bg-muted/30 bg-card'
+            ? 'border-primary bg-primary/10 scale-[0.99] shadow-inner'
+            : 'border-border/80 hover:border-primary/50 hover:bg-muted/30 bg-card/90 shadow-[0_1px_3px_rgba(0,0,0,0.04)] dark:shadow-[0_1px_3px_rgba(0,0,0,0.3)]'
         } ${disabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''}`}
       >
+        {/* Subtle luminous highlight line */}
+        <div
+          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent"
+          aria-hidden="true"
+        />
+
         <input
           ref={inputRef}
           type="file"
@@ -87,14 +93,14 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
           disabled={disabled}
         />
 
-        <div className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center mb-3">
-          <UploadCloud className="w-6 h-6" />
+        <div className="w-14 h-14 rounded-2xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center mb-3 shadow-xs">
+          <UploadCloud className="w-7 h-7" aria-hidden="true" />
         </div>
 
-        <h4 className="text-sm font-semibold text-foreground mb-1">{label}</h4>
-        <p className="text-xs text-muted-foreground mb-2">{description}</p>
-        <p className="text-[11px] text-muted-foreground/75">
-          {accept ? `Supported formats: ${accept}` : 'All files supported'} • Max {(maxSizeBytes / (1024 * 1024)).toFixed(0)}MB
+        <h4 className="text-sm font-bold text-foreground mb-1">{label}</h4>
+        <p className="text-xs text-muted-foreground mb-2.5 max-w-sm">{description}</p>
+        <p className="text-[11px] text-muted-foreground/80 font-mono">
+          {accept ? `Formats: ${accept}` : 'All files supported'} · Max {(maxSizeBytes / (1024 * 1024)).toFixed(0)}MB
         </p>
       </div>
 

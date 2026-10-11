@@ -112,7 +112,14 @@ export const AppShell: React.FC<AppShellProps> = ({ children, title }) => {
           title={title}
           onToggleMobileMenu={() => setMobileMenuOpen((prev) => !prev)}
         />
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto relative isolate">
+          {/* Subtle ambient lighting aura across role portals */}
+          <div
+            className="pointer-events-none absolute inset-x-0 -top-24 -z-10 flex transform-gpu justify-center overflow-hidden blur-3xl"
+            aria-hidden="true"
+          >
+            <div className="aspect-[1108/450] w-[50rem] flex-none bg-gradient-to-tr from-primary/10 via-sky-500/10 to-indigo-500/10 opacity-35 dark:opacity-20" />
+          </div>
           {children}
         </main>
       </div>

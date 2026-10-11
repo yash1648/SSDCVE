@@ -64,11 +64,11 @@ export const PublicVerifyPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-5xl py-10 px-4 sm:px-6 space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/70 pb-6">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary uppercase tracking-wider mb-1">
-            <ShieldCheck className="w-4 h-4" aria-hidden />
-            Verify Digital Credential
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold text-primary bg-primary/10 border border-primary/20 mb-2">
+            <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Verify Digital Credential</span>
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Verify a certificate
@@ -84,7 +84,7 @@ export const PublicVerifyPage: React.FC = () => {
           onClick={() => navigate('/verify/batch')}
           className="gap-2 h-9 self-start sm:self-auto font-semibold"
         >
-          <Layers className="w-4 h-4 text-primary" aria-hidden />
+          <Layers className="w-4 h-4 text-primary" aria-hidden="true" />
           Batch check (many at once)
         </Button>
       </div>
@@ -106,7 +106,7 @@ export const PublicVerifyPage: React.FC = () => {
 
             {isVerifying && (
               <div className="p-4 rounded-xl border border-primary/30 bg-primary/5 text-center text-xs text-primary font-semibold flex items-center justify-center gap-2">
-                <Loader2 className="w-4 h-4 animate-spin" aria-hidden />
+                <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
                 <span>Checking the certificate…</span>
               </div>
             )}
@@ -122,41 +122,55 @@ export const PublicVerifyPage: React.FC = () => {
           </div>
 
           <div className="space-y-4">
-            <Card className="border-border">
-              <CardHeader className="pb-3">
+            <Card className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/95 shadow-xs">
+              <div
+                className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
+                aria-hidden="true"
+              />
+              <CardHeader className="pb-3 pt-5">
                 <div className="flex items-center gap-2 text-primary">
-                  <Search className="w-4 h-4" aria-hidden />
+                  <Search className="w-4 h-4" aria-hidden="true" />
                   <CardTitle className="text-sm font-semibold">Check by reference</CardTitle>
                 </div>
                 <CardDescription className="text-xs">
                   Type the reference number from a printed certificate, or scan its QR code.
                 </CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="pb-5">
                 <form onSubmit={handleVerifyById} className="space-y-3">
                   <Input
                     placeholder="e.g. 123e4567-e89b..."
                     value={manualId}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setManualId(e.target.value)}
-                    className="font-mono tabular-nums text-xs"
+                    className="font-mono tabular-nums text-xs h-9"
                   />
                   <Button
                     type="submit"
                     disabled={!manualId.trim()}
                     className="w-full font-semibold gap-1.5 text-xs h-9"
                   >
-                    Lookup & Verify <ArrowRight className="w-3.5 h-3.5" aria-hidden />
+                    Lookup & Verify <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </Button>
                 </form>
               </CardContent>
             </Card>
 
-            <Card className="border-border bg-muted/30">
-              <CardContent className="p-4 text-xs text-muted-foreground space-y-2">
-                <strong className="text-foreground block">How checking works:</strong>
+            <Card className="rounded-2xl border border-border/70 bg-muted/40 shadow-xs">
+              <CardContent className="p-5 text-xs text-muted-foreground space-y-2.5">
+                <strong className="text-foreground text-xs block font-bold">How checking works:</strong>
                 <p className="leading-relaxed text-[11px]">
                   We confirm the certificate is unchanged, signed by its institution, and independently recorded, then give you a clear answer.
                 </p>
+                <div className="pt-1 border-t border-border/50 text-[11px] space-y-1">
+                  <div className="flex items-center gap-1.5 text-foreground font-medium">
+                    <span className="w-1.5 h-1.5 rounded-full bg-status-verified" aria-hidden="true" />
+                    <span>Cryptographic Merkle Proofs</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-foreground font-medium">
+                    <span className="w-1.5 h-1.5 rounded-full bg-status-verified" aria-hidden="true" />
+                    <span>Digital Signature Verification</span>
+                  </div>
+                </div>
               </CardContent>
             </Card>
           </div>

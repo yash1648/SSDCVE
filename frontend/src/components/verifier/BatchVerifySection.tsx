@@ -137,7 +137,11 @@ export const BatchVerifySection: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <Card className="border border-border/80 bg-card shadow-xs">
+      <Card className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/95 shadow-xs">
+        <div
+          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
+          aria-hidden="true"
+        />
         <CardHeader>
           <div className="flex items-center gap-2 text-primary">
             <Layers className="w-4 h-4" aria-hidden="true" />
@@ -263,7 +267,7 @@ export const BatchVerifySection: React.FC = () => {
             </div>
           </div>
 
-          <Card className="border border-border/80 bg-card shadow-xs">
+          <Card className="rounded-2xl border border-border/80 bg-card/95 shadow-xs overflow-hidden">
             <CardContent className="pt-6">
               <Table>
                 <TableHeader>

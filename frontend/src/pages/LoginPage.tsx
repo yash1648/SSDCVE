@@ -58,26 +58,36 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-md py-12 px-4">
-      <Card>
-        <CardHeader>
-          <div className="mb-2 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-muted">
-            <LogIn className="h-5 w-5" />
+    <div className="mx-auto max-w-md py-14 px-4 sm:px-6">
+      <Card className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/95 shadow-[0_1px_3px_rgba(0,0,0,0.04),0_12px_32px_rgba(0,0,0,0.06)] dark:shadow-[0_1px_3px_rgba(0,0,0,0.4),0_12px_32px_rgba(0,0,0,0.3)] backdrop-blur-xl">
+        {/* Luminous top highlight line */}
+        <div
+          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"
+          aria-hidden="true"
+        />
+
+        <CardHeader className="pt-8 pb-4 text-center sm:text-left">
+          <div className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary border border-primary/20 shadow-xs">
+            <LogIn className="h-5 w-5" aria-hidden="true" />
           </div>
-          <CardTitle className="font-display text-2xl">Sign in</CardTitle>
-          <CardDescription>Access your dashboard to manage or verify certificates.</CardDescription>
+          <CardTitle className="font-display text-2xl tracking-tight text-foreground">Sign in</CardTitle>
+          <CardDescription className="text-xs sm:text-sm text-muted-foreground mt-1">
+            Access your dashboard to manage or verify certificates.
+          </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="pb-8">
           {loginFailed && (
-            <Alert variant="destructive" className="mb-4">
+            <Alert variant="destructive" className="mb-5">
               <AlertTitle>Incorrect email or password</AlertTitle>
               <AlertDescription>Please check your details and try again.</AlertDescription>
             </Alert>
           )}
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email">Email address</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="email" className="text-xs font-semibold text-foreground">
+                Email address
+              </Label>
               <Input
                 id="email"
                 type="email"
@@ -85,13 +95,22 @@ export const LoginPage: React.FC = () => {
                 autoComplete="email"
                 aria-describedby={errors.email ? 'email-error' : undefined}
                 aria-invalid={!!errors.email}
+                className="h-10 text-sm"
                 {...register('email')}
               />
-              {errors.email && <p id="email-error" role="alert" className="text-xs text-destructive">{errors.email.message}</p>}
+              {errors.email && (
+                <p id="email-error" role="alert" className="text-xs text-destructive font-medium">
+                  {errors.email.message}
+                </p>
+              )}
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <Label htmlFor="password" className="text-xs font-semibold text-foreground">
+                  Password
+                </Label>
+              </div>
               <Input
                 id="password"
                 type="password"
@@ -99,25 +118,43 @@ export const LoginPage: React.FC = () => {
                 autoComplete="current-password"
                 aria-describedby={errors.password ? 'password-error' : undefined}
                 aria-invalid={!!errors.password}
+                className="h-10 text-sm"
                 {...register('password')}
               />
-              {errors.password && <p id="password-error" role="alert" className="text-xs text-destructive">{errors.password.message}</p>}
+              {errors.password && (
+                <p id="password-error" role="alert" className="text-xs text-destructive font-medium">
+                  {errors.password.message}
+                </p>
+              )}
             </div>
 
-            <Button type="submit" className="w-full" disabled={isSubmitting}>
-              {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
+            <Button
+              type="submit"
+              className="w-full font-semibold h-10 min-h-[40px] text-sm gap-2 mt-2"
+              disabled={isSubmitting}
+            >
+              {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
               Sign in
             </Button>
           </form>
 
-          <p className="mt-5 text-center text-sm text-muted-foreground">
+          <p className="mt-6 text-center text-xs text-muted-foreground">
             Need an account?{' '}
-            <Link to="/register" className="font-medium text-primary underline-offset-4 hover:underline">
+            <Link
+              to="/register"
+              className="font-semibold text-primary underline-offset-4 hover:underline transition-colors"
+            >
               Create one
             </Link>
           </p>
         </CardContent>
       </Card>
+
+      {/* Cryptographic Trust Footer */}
+      <div className="mt-8 flex items-center justify-center gap-2 text-xs text-muted-foreground">
+        <span className="w-1.5 h-1.5 rounded-full bg-status-verified" aria-hidden="true" />
+        <span>Ed25519 & ECDSA cryptographic authentication</span>
+      </div>
     </div>
   );
 };

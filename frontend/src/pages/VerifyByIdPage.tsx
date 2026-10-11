@@ -44,30 +44,30 @@ export const VerifyByIdPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-5xl py-10 px-4 sm:px-6 space-y-6">
-      <div className="flex items-center justify-between border-b border-border pb-4">
-        <Button variant="ghost" size="sm" asChild className="gap-2 text-xs">
+      <div className="flex items-center justify-between border-b border-border/70 pb-4">
+        <Button variant="ghost" size="sm" asChild className="gap-2 text-xs font-semibold">
           <Link to="/verify">
-            <ArrowLeft className="h-4 w-4" aria-hidden />
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to checking
           </Link>
         </Button>
-        <span className="font-mono tabular-nums text-xs text-muted-foreground truncate max-w-xs">
+        <span className="font-mono tabular-nums text-xs text-muted-foreground truncate max-w-xs bg-muted/60 px-2.5 py-1 rounded-md border border-border/60">
           Ref: {credentialId}
         </span>
       </div>
 
       {loading ? (
         <div aria-busy="true" aria-label="Checking this certificate" className="space-y-4">
-          <div className="h-44 rounded-xl border border-border bg-muted/40 motion-safe:animate-pulse" />
+          <div className="h-44 rounded-2xl border border-border/80 bg-muted/40 motion-safe:animate-pulse" />
           <div className="grid gap-4 md:grid-cols-3">
             {[0, 1, 2].map((i) => (
               <div
                 key={i}
-                className="h-28 rounded-xl border border-border bg-muted/40 motion-safe:animate-pulse"
+                className="h-28 rounded-2xl border border-border/80 bg-muted/40 motion-safe:animate-pulse"
               />
             ))}
           </div>
-          <p className="text-center text-sm text-muted-foreground">Checking this certificate…</p>
+          <p className="text-center text-xs text-muted-foreground">Checking this certificate…</p>
         </div>
       ) : notFound ? (
         <div className="mx-auto max-w-2xl space-y-4">
@@ -76,19 +76,23 @@ export const VerifyByIdPage: React.FC = () => {
             reason="No record matches this reference. Check the reference and try again."
           />
           <div className="flex gap-2">
-            <Button variant="outline" asChild className="flex-1 text-xs">
+            <Button variant="outline" asChild className="flex-1 text-xs font-semibold h-10">
               <Link to="/verify">Back to checking</Link>
             </Button>
-            <Button asChild className="flex-1 text-xs">
+            <Button asChild className="flex-1 text-xs font-semibold h-10">
               <Link to="/verify">Upload a file instead</Link>
             </Button>
           </div>
         </div>
       ) : error ? (
-        <Card className="mx-auto max-w-lg text-center border-border">
+        <Card className="mx-auto max-w-lg text-center rounded-2xl border border-border/80 bg-card/95 shadow-xs overflow-hidden">
+          <div
+            className="h-px bg-gradient-to-r from-transparent via-destructive/40 to-transparent"
+            aria-hidden="true"
+          />
           <CardContent className="space-y-4 pt-8 pb-8">
-            <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-xl bg-destructive/5 text-destructive">
-              <ShieldAlert className="h-7 w-7" aria-hidden />
+            <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-destructive/10 text-destructive border border-destructive/20 shadow-xs">
+              <ShieldAlert className="h-7 w-7" aria-hidden="true" />
             </div>
             <div
               role="alert"
@@ -100,11 +104,11 @@ export const VerifyByIdPage: React.FC = () => {
               </p>
             </div>
             <div className="flex gap-2 pt-2">
-              <Button variant="outline" onClick={fetchVerification} className="flex-1 gap-1.5 text-xs">
-                <RotateCcw className="h-3.5 w-3.5" aria-hidden />
+              <Button variant="outline" onClick={fetchVerification} className="flex-1 gap-1.5 text-xs font-semibold h-10">
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Retry
               </Button>
-              <Button asChild className="flex-1 text-xs">
+              <Button asChild className="flex-1 text-xs font-semibold h-10">
                 <Link to="/verify">Upload file instead</Link>
               </Button>
             </div>

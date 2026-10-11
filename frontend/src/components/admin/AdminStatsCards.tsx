@@ -52,12 +52,16 @@ export const AdminStatsCards: React.FC<AdminStatsCardsProps> = ({
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {/* 1. Active Issuers */}
-      <Card className="border-border shadow-sm hover:shadow-md transition-shadow">
+      <Card className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/95 shadow-xs hover:shadow-md transition-all duration-200">
+        <div
+          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-status-verified/40 to-transparent"
+          aria-hidden="true"
+        />
         <CardHeader className="flex flex-row items-center justify-between pb-2">
           <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
             Active Issuers
           </CardTitle>
-          <div className="w-8 h-8 rounded-lg bg-status-verified/10 text-status-verified flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-status-verified/10 text-status-verified flex items-center justify-center border border-status-verified/20 shadow-2xs">
             <Building2 className="w-4 h-4" />
           </div>
         </CardHeader>
@@ -72,12 +76,16 @@ export const AdminStatsCards: React.FC<AdminStatsCardsProps> = ({
       </Card>
 
       {/* 2. Total Accounts */}
-      <Card className="border-border shadow-sm hover:shadow-md transition-shadow">
+      <Card className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/95 shadow-xs hover:shadow-md transition-all duration-200">
+        <div
+          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
+          aria-hidden="true"
+        />
         <CardHeader className="flex flex-row items-center justify-between pb-2">
           <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
             Total Accounts
           </CardTitle>
-          <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center border border-primary/20 shadow-2xs">
             <Users className="w-4 h-4" />
           </div>
         </CardHeader>
@@ -90,12 +98,16 @@ export const AdminStatsCards: React.FC<AdminStatsCardsProps> = ({
       </Card>
 
       {/* 3. Total Verifications */}
-      <Card className="border-border shadow-sm hover:shadow-md transition-shadow">
+      <Card className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/95 shadow-xs hover:shadow-md transition-all duration-200">
+        <div
+          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent"
+          aria-hidden="true"
+        />
         <CardHeader className="flex flex-row items-center justify-between pb-2">
           <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
             Total Verifications
           </CardTitle>
-          <div className="w-8 h-8 rounded-lg bg-muted text-foreground flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-muted text-foreground flex items-center justify-center border border-border/60 shadow-2xs">
             <Activity className="w-4 h-4" />
           </div>
         </CardHeader>
@@ -109,12 +121,18 @@ export const AdminStatsCards: React.FC<AdminStatsCardsProps> = ({
 
       {/* 4. Tamper Alerts */}
       <Card
-        className={`shadow-sm transition-shadow ${
+        className={`relative overflow-hidden rounded-2xl shadow-xs transition-all duration-200 ${
           tamperAlertsCount > 0
-            ? 'border-status-tampered/40 bg-status-tampered/5 hover:border-status-tampered/60'
-            : 'border-border hover:shadow-md'
+            ? 'border-status-tampered/40 bg-status-tampered/5 hover:border-status-tampered/60 hover:shadow-md'
+            : 'border-border/80 bg-card/95 hover:shadow-md'
         }`}
       >
+        <div
+          className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent ${
+            tamperAlertsCount > 0 ? 'via-status-tampered/50' : 'via-primary/30'
+          } to-transparent`}
+          aria-hidden="true"
+        />
         <CardHeader className="flex flex-row items-center justify-between pb-2">
           <CardTitle
             className={`text-xs font-semibold uppercase tracking-wider ${
@@ -126,8 +144,8 @@ export const AdminStatsCards: React.FC<AdminStatsCardsProps> = ({
           <div
             className={`w-8 h-8 rounded-lg flex items-center justify-center ${
               tamperAlertsCount > 0
-                ? 'bg-status-tampered/15 text-status-tampered'
-                : 'bg-muted text-foreground'
+                ? 'bg-status-tampered/15 text-status-tampered border border-status-tampered/30'
+                : 'bg-muted text-foreground border border-border/60'
             }`}
           >
             {tamperAlertsCount > 0 ? (

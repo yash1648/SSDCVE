@@ -8,14 +8,17 @@ import { RecentAnchorsList } from '../components/verifier/RecentAnchorsList';
 // All data loads inside the sections on mount; no polling.
 export const ChainPage: React.FC = () => {
   return (
-    <div className="mx-auto max-w-6xl space-y-6 py-10 px-4 sm:px-6">
-      <div className="space-y-1 border-b border-border pb-6">
-        <h1 className="flex items-center gap-2.5 text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-          <Database className="h-7 w-7 text-primary" aria-hidden="true" />
+    <div className="mx-auto max-w-6xl space-y-8 py-10 px-4 sm:px-6">
+      <div className="border-b border-border/70 pb-6">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold text-primary bg-primary/10 border border-primary/20 mb-2">
+          <Database className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Immutable Ledger</span>
+        </div>
+        <h1 className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-foreground">
           Chain record
         </h1>
-        <p className="text-sm text-muted-foreground">
-          Every certificate recorded here, with its reference number and time.
+        <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+          Every certificate recorded here, with its reference number, block index, and timestamp.
         </p>
       </div>
 

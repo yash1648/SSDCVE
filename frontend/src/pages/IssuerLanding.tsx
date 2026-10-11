@@ -239,12 +239,12 @@ export const IssuerLanding: React.FC = () => {
           onValueChange={handleTabChange}
           className="space-y-6"
         >
-          <TabsList className="bg-muted/70 p-1 rounded-xl">
+          <TabsList className="bg-muted/70 p-1.5 rounded-xl h-auto flex flex-wrap gap-1.5 border border-border/50">
             {tabs.map((tab) => (
               <TabsTrigger
                 key={tab.value}
                 value={tab.value}
-                className="gap-2 text-xs font-semibold"
+                className="gap-2 text-xs font-semibold min-h-[44px] px-3.5 py-2.5 rounded-lg active:scale-[0.985] motion-reduce:active:scale-100"
               >
                 {tab.icon}
                 {tab.label}

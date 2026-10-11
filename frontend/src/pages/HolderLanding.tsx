@@ -141,7 +141,11 @@ export const HolderLanding: React.FC = () => {
         </div>
 
         {/* Quick Add by UUID Bar */}
-        <div className="p-4 rounded-xl border border-border bg-card shadow-sm space-y-2">
+        <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/95 p-5 shadow-xs space-y-2.5">
+          <div
+            className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
+            aria-hidden="true"
+          />
           <label className="text-xs font-semibold text-foreground">
             Add a certificate:
           </label>
@@ -153,35 +157,35 @@ export const HolderLanding: React.FC = () => {
                 setAddCredentialInput(e.target.value);
                 if (addError) setAddError(null);
               }}
-              className="font-mono text-xs flex-1"
+              className="font-mono text-xs flex-1 h-10"
               aria-describedby={addError ? 'add-error' : undefined}
               aria-invalid={!!addError}
             />
             <Button
               type="submit"
               disabled={isAddingWallet || !addCredentialInput.trim()}
-              className="gap-2 shrink-0 font-semibold text-xs h-9 min-h-[36px]"
+              className="gap-2 shrink-0 font-semibold text-xs h-10 min-h-[40px] px-4"
             >
               {isAddingWallet ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
               ) : (
-                <Plus className="w-3.5 h-3.5" />
+                <Plus className="w-3.5 h-3.5" aria-hidden="true" />
               )}
               Add to Wallet
             </Button>
           </form>
           {addError && (
             <div id="add-error" role="alert" className="flex items-center gap-1.5 text-xs text-destructive">
-              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+              <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{addError}</span>
             </div>
           )}
         </div>
 
         {/* Filter Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-card border border-border rounded-xl">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 bg-card/95 border border-border/80 rounded-2xl shadow-xs">
           <div className="relative flex-1 max-w-sm">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
             <Input
               placeholder="Search by title, number, or institution..."
               value={searchQuery}
@@ -191,11 +195,11 @@ export const HolderLanding: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            <label className="text-xs text-muted-foreground font-medium">Status:</label>
+            <label className="text-xs text-muted-foreground font-semibold">Status:</label>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as any)}
-              className="h-9 text-xs bg-background border border-border rounded-lg px-2.5 text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+              className="h-9 text-xs bg-background border border-border rounded-lg px-2.5 text-foreground focus:outline-none focus:ring-1 focus:ring-ring font-medium"
             >
               <option value="ALL">All Credentials</option>
               <option value="ACTIVE">Active Only</option>
@@ -208,7 +212,7 @@ export const HolderLanding: React.FC = () => {
         {isLoading ? (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading credentials">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="animate-pulse h-56 rounded-2xl border border-border bg-card p-5 space-y-4">
+              <div key={i} className="animate-pulse h-56 rounded-2xl border border-border/80 bg-card p-5 space-y-4">
                 <div className="h-4 w-1/3 bg-muted rounded" />
                 <div className="h-4 w-1/2 bg-muted rounded" />
                 <div className="h-3 w-full bg-muted rounded" />
@@ -238,8 +242,12 @@ export const HolderLanding: React.FC = () => {
               {filteredCredentials.map((c) => (
                 <div
                   key={c.credentialId}
-                  className="rounded-2xl border border-border/80 bg-gradient-to-b from-card via-card to-card/95 p-5 shadow-xs hover:shadow-md hover:border-primary/40 transition-all duration-200 flex flex-col justify-between space-y-4"
+                  className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/95 p-5 shadow-xs hover:shadow-md hover:border-primary/50 transition-all duration-200 flex flex-col justify-between space-y-4"
                 >
+                  <div
+                    className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent"
+                    aria-hidden="true"
+                  />
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <span className="font-mono text-xs font-semibold text-muted-foreground">
