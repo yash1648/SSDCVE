@@ -91,7 +91,7 @@ export const IssuersTable: React.FC<IssuersTableProps> = ({ issuers, onRefresh, 
                   setVerifyingId(null);
                 }
               }}
-              className="gap-1.5 h-8 px-3"
+              className="gap-1.5 min-h-[44px] px-3.5 font-semibold active:scale-[0.985] motion-reduce:active:scale-100"
               aria-busy={isVerifying}
             >
               {isVerifying ? (

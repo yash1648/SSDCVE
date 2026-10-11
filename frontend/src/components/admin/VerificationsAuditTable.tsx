@@ -109,7 +109,7 @@ export const VerificationsAuditTable: React.FC<VerificationsAuditTableProps> = (
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="h-8 text-xs bg-background border border-border rounded-lg px-2.5 text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="h-11 min-h-[44px] text-xs bg-background border border-border rounded-lg px-3 text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
           >
             {statuses.map((s) => (
               <option key={s} value={s}>
@@ -125,7 +125,7 @@ export const VerificationsAuditTable: React.FC<VerificationsAuditTableProps> = (
             type="date"
             value={startDate}
             onChange={(e) => setStartDate(e.target.value)}
-            className="h-8 text-xs w-36 bg-background border border-border rounded-lg px-2.5 text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+            className="h-11 min-h-[44px] text-xs w-36 bg-background border border-border rounded-lg px-3 text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
           />
         </div>
 
@@ -135,7 +135,7 @@ export const VerificationsAuditTable: React.FC<VerificationsAuditTableProps> = (
             type="date"
             value={endDate}
             onChange={(e) => setEndDate(e.target.value)}
-            className="h-8 text-xs w-36 bg-background border border-border rounded-lg px-2.5 text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+            className="h-11 min-h-[44px] text-xs w-36 bg-background border border-border rounded-lg px-3 text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
           />
         </div>
 
@@ -147,7 +147,7 @@ export const VerificationsAuditTable: React.FC<VerificationsAuditTableProps> = (
               setStartDate('');
               setEndDate('');
             }}
-            className="text-xs text-primary hover:text-primary/90 font-medium ml-auto transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md px-2 py-1 hover:bg-primary/10 active:scale-95"
+            className="text-xs text-primary hover:text-primary/90 font-medium ml-auto transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg px-3 min-h-[44px] flex items-center hover:bg-primary/10 active:scale-95"
           >
             Clear filters
           </button>

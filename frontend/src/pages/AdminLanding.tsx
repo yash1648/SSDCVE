@@ -100,7 +100,7 @@ export const AdminLanding: React.FC = () => {
             size="sm"
             onClick={handleRefreshAll}
             disabled={isRefreshing}
-            className="gap-2 self-start sm:self-auto"
+            className="gap-2 self-start sm:self-auto min-h-[44px] px-3.5 active:scale-[0.985] motion-reduce:active:scale-100"
             aria-busy={isRefreshing}
           >
             {isRefreshing ? (
@@ -125,23 +125,23 @@ export const AdminLanding: React.FC = () => {
         />
 
         <Tabs value={activeTab} onValueChange={(v) => showTab(v as AdminTab)} className="space-y-6">
-          <TabsList className="bg-muted/50 p-1 rounded-xl" role="tablist" aria-label="Admin sections">
-            <TabsTrigger value="overview" className="gap-2 text-xs font-semibold">
+          <TabsList className="bg-muted/70 p-1.5 rounded-xl h-auto flex flex-wrap gap-1.5 border border-border/50" role="tablist" aria-label="Admin sections">
+            <TabsTrigger value="overview" className="gap-2 text-xs font-semibold min-h-[44px] px-3.5 py-2.5 rounded-lg active:scale-[0.985] motion-reduce:active:scale-100">
               <LayoutDashboard className="w-3.5 h-3.5" />
               Overview
             </TabsTrigger>
-            <TabsTrigger value="issuers" className="gap-2 text-xs font-semibold relative">
+            <TabsTrigger value="issuers" className="gap-2 text-xs font-semibold min-h-[44px] px-3.5 py-2.5 rounded-lg active:scale-[0.985] motion-reduce:active:scale-100 relative">
               <Building2 className="w-3.5 h-3.5" />
               Issuers Queue
               {pendingIssuersCount > 0 && (
                 <span className="w-2 h-2 rounded-full bg-accent absolute -top-0.5 -right-0.5" role="status" aria-label={`${pendingIssuersCount} pending`} />
               )}
             </TabsTrigger>
-            <TabsTrigger value="users" className="gap-2 text-xs font-semibold">
+            <TabsTrigger value="users" className="gap-2 text-xs font-semibold min-h-[44px] px-3.5 py-2.5 rounded-lg active:scale-[0.985] motion-reduce:active:scale-100">
               <Users className="w-3.5 h-3.5" />
               User Directory & Roles
             </TabsTrigger>
-            <TabsTrigger value="audit" className="gap-2 text-xs font-semibold">
+            <TabsTrigger value="audit" className="gap-2 text-xs font-semibold min-h-[44px] px-3.5 py-2.5 rounded-lg active:scale-[0.985] motion-reduce:active:scale-100">
               <Activity className="w-3.5 h-3.5" />
               Global Verification Audit
             </TabsTrigger>
