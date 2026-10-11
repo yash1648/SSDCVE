@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { verifierApi } from '../lib/api';
 import { FileDropzone } from '../components/common/FileDropzone';
-import { VerificationResultHero } from '../components/verifier/VerificationResultHero';
+import { VerificationResultHero, type EnvelopeMeta } from '../components/verifier/VerificationResultHero';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../components/ui/card';
@@ -17,6 +17,7 @@ export const PublicVerifyPage: React.FC = () => {
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [isVerifying, setIsVerifying] = useState(false);
   const [result, setResult] = useState<VerificationResult | null>(null);
+  const [envelopeMeta, setEnvelopeMeta] = useState<EnvelopeMeta | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
   const [manualId, setManualId] = useState('');
 
@@ -27,6 +28,25 @@ export const PublicVerifyPage: React.FC = () => {
     setIsVerifying(true);
     setResult(null);
     setError(null);
+    setEnvelopeMeta(undefined);
+
+    // Extract envelope metadata client-side from the uploaded envelope
+    let meta: EnvelopeMeta | undefined = undefined;
+    try {
+      const text = await files[0].text();
+      const json = JSON.parse(text);
+      if (json?.credential) {
+        meta = {
+          subjectName: json.credential.subject?.name,
+          subjectId: json.credential.subject?.id,
+          title: json.credential.title,
+          type: json.credential.type,
+        };
+      }
+    } catch {
+      // In case of non-JSON / corrupt file
+    }
+    setEnvelopeMeta(meta);
 
     try {
       const res = await verifierApi.verifyFile(files[0]);
@@ -53,6 +73,7 @@ export const PublicVerifyPage: React.FC = () => {
     setResult(null);
     setSelectedFiles([]);
     setError(null);
+    setEnvelopeMeta(undefined);
   };
 
   const handleVerifyById = (e: React.FormEvent) => {
@@ -90,7 +111,7 @@ export const PublicVerifyPage: React.FC = () => {
       </div>
 
       {result ? (
-        <VerificationResultHero result={result} onReset={handleReset} />
+        <VerificationResultHero result={result} envelopeMeta={envelopeMeta} onReset={handleReset} />
       ) : (
         <div className="grid gap-6 md:grid-cols-3">
           <div className="md:col-span-2 space-y-4">

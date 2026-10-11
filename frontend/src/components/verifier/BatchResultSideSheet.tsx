@@ -57,6 +57,9 @@ export const BatchResultSideSheet: React.FC<BatchResultSideSheetProps> = ({
           <VerificationResultHero
             result={resolvedResult}
             checks={item.checks}
+            envelopeMeta={{
+              subjectName: item.recipientName,
+            }}
           />
         </div>
       </DialogContent>

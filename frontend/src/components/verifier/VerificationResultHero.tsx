@@ -1,14 +1,32 @@
 import React from 'react';
-import { Check, X, BadgeCheck, RotateCcw } from 'lucide-react';
+import {
+  Check,
+  X,
+  BadgeCheck,
+  RotateCcw,
+  UserCheck,
+  Award,
+  Building2,
+  Calendar,
+  Layers,
+} from 'lucide-react';
 import { Button } from '../ui/button';
 import { ResultSeal } from './ResultSeal';
 import { GlossaryTerm } from './GlossaryTerm';
 import { HashDisplay } from '../common/HashDisplay';
 import type { VerificationResult, VerificationChecks } from '../../types';
 
+export interface EnvelopeMeta {
+  subjectName?: string | null;
+  subjectId?: string | null;
+  title?: string | null;
+  type?: string | null;
+}
+
 interface VerificationResultHeroProps {
   result: VerificationResult;
   checks?: VerificationChecks;
+  envelopeMeta?: EnvelopeMeta;
   onReset?: () => void;
   resetLabel?: string;
 }
@@ -22,7 +40,6 @@ const CHECK_LABELS: { key: keyof VerificationChecks; label: string }[] = [
   { key: 'revocationStatus', label: 'Registry standing (not revoked)' },
 ];
 
-
 const formatUtc = (value: string | null | undefined): string => {
   if (!value) return 'Not recorded';
   const d = new Date(value);
@@ -33,6 +50,7 @@ const formatUtc = (value: string | null | undefined): string => {
 export const VerificationResultHero: React.FC<VerificationResultHeroProps> = ({
   result,
   checks,
+  envelopeMeta,
   onReset,
   resetLabel = 'Check another',
 }) => {
@@ -50,74 +68,155 @@ export const VerificationResultHero: React.FC<VerificationResultHeroProps> = ({
     typeof result.claims?.contentHash === 'string' ? result.claims.contentHash : null;
   const claimsList = result.claims ? Object.entries(result.claims) : [];
 
+  // Extract recipient / subject name from envelope metadata or claims
+  const resolvedRecipient: string | null =
+    envelopeMeta?.subjectName ||
+    (typeof result.claims?.recipientName === 'string' ? result.claims.recipientName : null) ||
+    (typeof result.claims?.studentName === 'string' ? result.claims.studentName : null) ||
+    (typeof result.claims?.name === 'string' ? result.claims.name : null) ||
+    (typeof result.claims?.subjectName === 'string' ? result.claims.subjectName : null) ||
+    (typeof result.claims?.holderName === 'string' ? result.claims.holderName : null) ||
+    null;
+
+  const resolvedTitle: string | null =
+    envelopeMeta?.title ||
+    (typeof result.claims?.title === 'string' ? result.claims.title : null) ||
+    (typeof result.claims?.credentialTitle === 'string' ? result.claims.credentialTitle : null) ||
+    null;
+
+  const resolvedType: string | null =
+    envelopeMeta?.type ||
+    (typeof result.claims?.type === 'string' ? result.claims.type : null) ||
+    null;
+
   return (
     <div className="space-y-6">
       <div role={failed ? 'alert' : undefined}>
         <ResultSeal status={result.status} reason={result.reason} />
       </div>
 
-      <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
-        <dl className="grid gap-3 sm:grid-cols-2 text-sm">
-          <div>
-            <dt className="text-xs text-muted-foreground">Credential number</dt>
-            <dd className="font-mono tabular-nums font-semibold text-foreground">
-              <span>{result.credentialNumber || 'Not recorded'}</span>
-            </dd>
+      <div className="rounded-2xl border border-border/80 bg-card/95 backdrop-blur-md p-5 sm:p-6 shadow-xs space-y-5">
+        {/* Optional Credential Title Header Banner */}
+        {resolvedTitle && (
+          <div className="pb-4 border-b border-border/60">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/20 uppercase tracking-wider">
+                <Award className="w-3.5 h-3.5" aria-hidden="true" />
+                {resolvedType || 'Verified Credential'}
+              </span>
+              <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                {result.credentialNumber}
+              </span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-display font-extrabold tracking-tight text-foreground">
+              {resolvedTitle}
+            </h2>
           </div>
-          <div>
-            <dt className="text-xs text-muted-foreground">Checked at</dt>
-            <dd className="tabular-nums text-foreground">{formatUtc(result.verifiedAt)}</dd>
+        )}
+
+        {/* Primary Subject & Issuer High-Visibility Box */}
+        <div className="grid gap-4 sm:grid-cols-2 p-4 rounded-xl border border-border/80 bg-muted/20">
+          {/* Recipient / Subject */}
+          <div className="space-y-1">
+            <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5">
+              <UserCheck className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
+              <span>Conferred to / Subject</span>
+            </span>
+            {resolvedRecipient ? (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-base sm:text-lg font-bold text-foreground">
+                  {resolvedRecipient}
+                </span>
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-status-verified bg-status-verified/10 border border-status-verified/30 px-2 py-0.5 rounded-full">
+                  <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                  Verified Subject
+                </span>
+              </div>
+            ) : (
+              <p className="text-xs text-muted-foreground italic">
+                Sovereign Holder (Protected by Selective Disclosure)
+              </p>
+            )}
           </div>
-          <div>
-            <dt className="text-xs text-muted-foreground">Issued by</dt>
-            <dd className="flex flex-wrap items-center gap-2 text-foreground">
-              <span className="font-semibold">{result.issuerName || 'Unknown issuer'}</span>
+
+          {/* Issuer */}
+          <div className="space-y-1">
+            <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5">
+              <Building2 className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
+              <span>Issued by</span>
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-base sm:text-lg font-bold text-foreground">
+                {result.issuerName || 'Unknown issuer'}
+              </span>
               {result.issuerVerified ? (
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-status-verified bg-status-verified/10 border border-status-verified/30 px-2 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-status-verified bg-status-verified/10 border border-status-verified/30 px-2 py-0.5 rounded-full">
                   <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
                   Verified issuer
                 </span>
               ) : (
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium text-muted-foreground bg-muted border border-border">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium text-muted-foreground bg-muted border border-border">
                   Unverified issuer
                 </span>
               )}
+            </div>
+          </div>
+        </div>
+
+        {/* Detailed Metadata Grid */}
+        <dl className="grid gap-3.5 sm:grid-cols-2 text-sm pt-1">
+          <div>
+            <dt className="text-xs text-muted-foreground">Credential number</dt>
+            <dd className="font-mono tabular-nums font-semibold text-foreground mt-0.5">
+              <span>{result.credentialNumber || 'Not recorded'}</span>
             </dd>
           </div>
+
           <div>
-            <dt className="text-xs text-muted-foreground">Valid period</dt>
-            <dd className="tabular-nums text-foreground">
+            <dt className="text-xs text-muted-foreground">Checked at</dt>
+            <dd className="tabular-nums text-foreground mt-0.5">{formatUtc(result.verifiedAt)}</dd>
+          </div>
+
+          <div>
+            <dt className="text-xs text-muted-foreground flex items-center gap-1">
+              <Calendar className="w-3 h-3" aria-hidden="true" />
+              <span>Valid period</span>
+            </dt>
+            <dd className="tabular-nums text-foreground mt-0.5">
               {formatUtc(result.issuedAt)}
               {result.expiresAt ? ` to ${formatUtc(result.expiresAt)}` : ', no expiry'}
             </dd>
           </div>
+
           <div>
             <dt className="text-xs text-muted-foreground">
-              <GlossaryTerm term="txHash">Record reference</GlossaryTerm>
+              <GlossaryTerm term="txHash">On-chain record reference</GlossaryTerm>
             </dt>
-            <dd>
-              <HashDisplay value={result.anchorTxHash} truncateLength={8} />
+            <dd className="mt-0.5">
+              <HashDisplay value={result.anchorTxHash} truncateLength={10} />
             </dd>
           </div>
+
           {contentHash && (
-            <div>
+            <div className="sm:col-span-2">
               <dt className="text-xs text-muted-foreground">
-                <GlossaryTerm term="contentHash">Content fingerprint</GlossaryTerm>
+                <GlossaryTerm term="contentHash">Certificate content fingerprint (SHA-256)</GlossaryTerm>
               </dt>
-              <dd>
-                <HashDisplay value={contentHash} truncateLength={8} />
+              <dd className="mt-0.5">
+                <HashDisplay value={contentHash} truncateLength={12} />
               </dd>
             </div>
           )}
         </dl>
+
         {onReset && (
-          <div className="pt-4">
+          <div className="pt-2">
             <Button
               type="button"
               variant="outline"
               size="sm"
               onClick={onReset}
-              className="gap-1.5 font-semibold"
+              className="gap-1.5 font-semibold active:scale-[0.985] motion-reduce:active:scale-100"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               {resetLabel}
@@ -126,18 +225,19 @@ export const VerificationResultHero: React.FC<VerificationResultHeroProps> = ({
         )}
       </div>
 
-      <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
+      {/* Security checks (6-point matrix) */}
+      <div className="rounded-2xl border border-border/80 bg-card/95 backdrop-blur-md p-5 sm:p-6 shadow-xs">
         <h3 className="text-sm font-bold text-foreground">Security checks</h3>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs text-muted-foreground mt-0.5">
           Each check explained in plain words. Hover an underlined name for its meaning.
         </p>
-        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+        <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
           {CHECK_LABELS.map(({ key, label }) => {
             const passed = evaluated[key];
             return (
               <li
                 key={key}
-                className="flex items-center gap-2.5 rounded-lg border border-border bg-background px-3 py-2.5"
+                className="flex items-center gap-2.5 rounded-xl border border-border/70 bg-background/70 px-3.5 py-2.5"
               >
                 <span
                   aria-hidden="true"
@@ -149,7 +249,7 @@ export const VerificationResultHero: React.FC<VerificationResultHeroProps> = ({
                 </span>
                 <div className="flex flex-wrap items-center gap-1.5 min-w-0">
                   <GlossaryTerm term={key}>
-                    <span className="text-sm font-semibold text-foreground">{label}</span>
+                    <span className="text-xs sm:text-sm font-semibold text-foreground">{label}</span>
                   </GlossaryTerm>
                   {key === 'issuerSignature' && (
                     result.issuerVerified ? (
@@ -181,22 +281,25 @@ export const VerificationResultHero: React.FC<VerificationResultHeroProps> = ({
         </ul>
       </div>
 
-
-      <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
-        <h3 className="text-sm font-bold text-foreground">Details shared by the holder</h3>
+      {/* Details shared by the holder (Claims) */}
+      <div className="rounded-2xl border border-border/80 bg-card/95 backdrop-blur-md p-5 sm:p-6 shadow-xs">
+        <div className="flex items-center justify-between">
+          <h3 className="text-sm font-bold text-foreground">Details shared by the holder</h3>
+          <Layers className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
+        </div>
         {result.disclosure && (
-          <p className="text-xs tabular-nums text-muted-foreground">
+          <p className="text-xs tabular-nums text-muted-foreground mt-0.5">
             {result.disclosure.disclosed} of {result.disclosure.total} fields shared
             {!result.disclosure.complete && ', some fields were kept private'}
           </p>
         )}
         {claimsList.length === 0 ? (
-          <p className="pt-2 text-sm text-muted-foreground">No details were shared.</p>
+          <p className="pt-3 text-xs sm:text-sm text-muted-foreground">No extra claims were shared.</p>
         ) : (
-          <dl className="mt-3 divide-y divide-border rounded-lg border border-border">
+          <dl className="mt-3.5 divide-y divide-border/60 rounded-xl border border-border/70 overflow-hidden bg-background/50">
             {claimsList.map(([key, val]) => (
-              <div key={key} className="flex items-center justify-between gap-4 px-3 py-2 text-sm">
-                <dt className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
+              <div key={key} className="flex items-center justify-between gap-4 px-3.5 py-2.5 text-xs sm:text-sm hover:bg-muted/30 transition-colors">
+                <dt className="font-mono text-xs uppercase tracking-wide text-muted-foreground font-semibold">
                   {key}
                 </dt>
                 <dd className="break-all text-right font-medium text-foreground">{String(val)}</dd>

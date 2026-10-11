@@ -4,7 +4,7 @@ import { AppShell } from '../components/layout/AppShell';
 import { ChainStatusCard } from '../components/verifier/ChainStatusCard';
 import { RecentAnchorsList } from '../components/verifier/RecentAnchorsList';
 import { FileDropzone } from '../components/common/FileDropzone';
-import { VerificationResultHero } from '../components/verifier/VerificationResultHero';
+import { VerificationResultHero, type EnvelopeMeta } from '../components/verifier/VerificationResultHero';
 import { BatchVerifySection } from '../components/verifier/BatchVerifySection';
 import { AnchorLookupSection } from '../components/verifier/AnchorLookupSection';
 import { VerifierHistoryPage } from './VerifierHistoryPage';
@@ -49,6 +49,7 @@ export const VerifierLanding: React.FC = () => {
   const [selectedFile, setSelectedFile] = useState<File[]>([]);
   const [isVerifyingSingle, setIsVerifyingSingle] = useState(false);
   const [singleResult, setSingleResult] = useState<VerificationResult | null>(null);
+  const [singleEnvelopeMeta, setSingleEnvelopeMeta] = useState<EnvelopeMeta | undefined>(undefined);
   const [singleError, setSingleError] = useState<string | null>(null);
   const [manualId, setManualId] = useState('');
 
@@ -58,6 +59,24 @@ export const VerifierLanding: React.FC = () => {
     setIsVerifyingSingle(true);
     setSingleResult(null);
     setSingleError(null);
+    setSingleEnvelopeMeta(undefined);
+
+    let meta: EnvelopeMeta | undefined = undefined;
+    try {
+      const text = await files[0].text();
+      const json = JSON.parse(text);
+      if (json?.credential) {
+        meta = {
+          subjectName: json.credential.subject?.name,
+          subjectId: json.credential.subject?.id,
+          title: json.credential.title,
+          type: json.credential.type,
+        };
+      }
+    } catch {
+      // Ignore non-json
+    }
+    setSingleEnvelopeMeta(meta);
 
     try {
       const res = await verifierApi.verifyFile(files[0]);
@@ -76,6 +95,7 @@ export const VerifierLanding: React.FC = () => {
     setSingleResult(null);
     setSelectedFile([]);
     setSingleError(null);
+    setSingleEnvelopeMeta(undefined);
   };
 
   // By-ID lookup stays public: hand off to the public /verify/:id route.
@@ -233,6 +253,7 @@ export const VerifierLanding: React.FC = () => {
             {singleResult ? (
               <VerificationResultHero
                 result={singleResult}
+                envelopeMeta={singleEnvelopeMeta}
                 onReset={handleResetSingle}
               />
             ) : (
