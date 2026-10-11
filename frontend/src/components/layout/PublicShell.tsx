@@ -2,7 +2,9 @@ import React from 'react';
 import { Outlet } from 'react-router-dom';
 import { Navbar } from '../common/Navbar';
 
-// Public chrome: single top bar, content, one-line footer.
+const CURRENT_YEAR = new Date().getUTCFullYear();
+
+// Public chrome: sticky frosted header, content, quiet footer.
 // Signed-in portals use AppShell instead, never both (no stacked chrome).
 export const PublicShell: React.FC = () => {
   return (
@@ -11,11 +13,17 @@ export const PublicShell: React.FC = () => {
       <main className="flex-1">
         <Outlet />
       </main>
-      <footer className="border-t py-6">
-        <p className="text-center text-sm text-muted-foreground">
-          SSDCVE, certificate verification registry
-        </p>
+      <footer className="border-t border-border/40 py-6 text-center text-xs text-muted-foreground">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-1">
+          <p>
+            SSDCVE · Self-Sovereign Digital Certificate Verification Engine
+          </p>
+          <p>
+            Cryptographic SHA-256 verification · Merkle root anchoring · All timestamps recorded in UTC · {CURRENT_YEAR}
+          </p>
+        </div>
       </footer>
     </div>
   );
 };
+
