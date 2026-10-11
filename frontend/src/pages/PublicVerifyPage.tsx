@@ -18,6 +18,8 @@ export const PublicVerifyPage: React.FC = () => {
   const [isVerifying, setIsVerifying] = useState(false);
   const [result, setResult] = useState<VerificationResult | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [manualId, setManualId] = useState('');
+
   const handleFileDrop = async (files: File[]) => {
     setSelectedFiles(files);
     if (files.length === 0) return;
