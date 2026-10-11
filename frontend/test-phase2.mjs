@@ -5,8 +5,11 @@ import fs from 'fs';
 const BASE_URL = 'http://127.0.0.1:5173';
 const EXECUTABLE_PATH = '/usr/bin/chromium';
 
-const VALID_FILE = path.resolve('../backend/.tmp/envelope.json');
-const TAMPERED_FILE = path.resolve('../backend/.tmp/envelope-tampered.json');
+const ROOT_DIR = fs.existsSync(path.resolve('backend/.tmp/envelope.json'))
+  ? path.resolve('.')
+  : path.resolve('..');
+const VALID_FILE = path.resolve(ROOT_DIR, 'backend/.tmp/envelope.json');
+const TAMPERED_FILE = path.resolve(ROOT_DIR, 'backend/.tmp/envelope-tampered.json');
 
 async function runPhase2Tests() {
   console.log('====================================================');
@@ -44,7 +47,7 @@ async function runPhase2Tests() {
     // ------------------------------------------------------------------
     console.log('[TEST 1] Public Upload-Verify with VALID Envelope (no login):');
     await page.goto(`${BASE_URL}/verify`);
-    await page.waitForSelector('text=Verify Digital Credential');
+    await page.waitForSelector('text=Verify a certificate');
 
     const fileInput = await page.locator('input[type="file"]');
     
@@ -60,8 +63,8 @@ async function runPhase2Tests() {
     console.log(`  -> API Status: ${validVerifyJson.status}, Valid: ${validVerifyJson.valid}, CredentialNumber: ${validVerifyJson.credentialNumber}`);
 
     // Wait for Result Card in DOM
-    await page.waitForSelector('text=Certificate Valid & Authentic');
-    const headline = await page.locator('h2:has-text("Certificate Valid & Authentic")').textContent();
+    await page.waitForSelector('text=Genuine certificate');
+    const headline = await page.locator('h2:has-text("Genuine certificate")').textContent();
     const credNumBadge = await page.locator('span:has-text("SSD-CVE-")').first().textContent();
     const statusBadge = await page.locator('span:has-text("VALID")').first().textContent();
     const issuerName = await page.locator('text=Test University').first().textContent();
@@ -84,9 +87,9 @@ async function runPhase2Tests() {
     // TEST 2: Public Upload-Verify with TAMPERED Envelope (without login)
     // ------------------------------------------------------------------
     console.log('[TEST 2] Public Upload-Verify with TAMPERED Envelope (no login):');
-    // Click "Verify Another File"
-    await page.click('button:has-text("Verify Another File")');
-    await page.waitForSelector('text=Select Envelope JSON File');
+    // Click "Check another"
+    await page.click('button:has-text("Check another")');
+    await page.waitForSelector('text=Choose certificate file');
 
     const [tamperedVerifyResponse] = await Promise.all([
       page.waitForResponse((res) => res.url().includes('/api/verifier/verify') && res.request().method() === 'POST'),
@@ -99,10 +102,11 @@ async function runPhase2Tests() {
     console.log(`  -> API Status: ${tamperedVerifyJson.status}, Valid: ${tamperedVerifyJson.valid}, Reason: "${tamperedVerifyJson.reason}"`);
 
     // Wait for Tampered Result Card in DOM
-    await page.waitForSelector('text=Certificate Verification Failed: Tampered Envelope');
-    const tamperedHeadline = await page.locator('h2:has-text("Certificate Verification Failed: Tampered Envelope")').textContent();
+    await page.waitForSelector('text=Changed since issue');
+    const tamperedHeadline = await page.locator('h2:has-text("Changed since issue")').textContent();
     const tamperedReason = await page.locator('p:has-text("Content hash mismatch")').textContent();
     const tamperedStatusBadge = await page.locator('span:has-text("TAMPERED")').first().textContent();
+
 
     console.log(`  -> Headline rendered: "${tamperedHeadline?.trim()}"`);
     console.log(`  -> Status badge: "${tamperedStatusBadge?.trim()}"`);
@@ -142,8 +146,8 @@ async function runPhase2Tests() {
     console.log(`  -> GET /api/verifier/verify/${credId} returned HTTP ${getByIdStatus}`);
     console.log(`  -> Status: ${getByIdJson.status}, Valid: ${getByIdJson.valid}, CredentialNumber: ${getByIdJson.credentialNumber}`);
 
-    await page.waitForSelector('text=Certificate Valid & Authentic');
-    const byIdHeadline = await page.locator('h2:has-text("Certificate Valid & Authentic")').textContent();
+    await page.waitForSelector('text=Genuine certificate');
+    const byIdHeadline = await page.locator('h2:has-text("Genuine certificate")').textContent();
     console.log(`  -> Headline rendered: "${byIdHeadline?.trim()}"\n`);
 
     results.verifyByIdProof = {
@@ -159,15 +163,15 @@ async function runPhase2Tests() {
     // ------------------------------------------------------------------
     console.log('[TEST 4] Batch multi-file input & CSV export:');
     await page.goto(`${BASE_URL}/verify/batch`);
-    await page.waitForSelector('text=Batch Credential Verification');
+    await page.waitForSelector('text=Check many certificates');
 
     const batchFileInput = await page.locator('input[type="file"]');
     await batchFileInput.setInputFiles([VALID_FILE, TAMPERED_FILE]);
 
-    await page.waitForSelector('button:has-text("Run Batch Verification")');
+    await page.waitForSelector('button:has-text("Run batch check")');
     const [batchResponse] = await Promise.all([
       page.waitForResponse((res) => res.url().includes('/api/verifier/verify/batch') && res.request().method() === 'POST'),
-      page.click('button:has-text("Run Batch Verification")'),
+      page.click('button:has-text("Run batch check")'),
     ]);
 
     const batchStatus = batchResponse.status();
@@ -181,12 +185,13 @@ async function runPhase2Tests() {
     console.log(`  -> Table rendered with ${rows} rows.`);
 
     // Test Export button to download CSV via POST /api/verifier/verify/batch/csv
-    console.log('  -> Clicking Export CSV Report...');
+    console.log('  -> Clicking Download CSV...');
     const [download, csvResponse] = await Promise.all([
       page.waitForEvent('download'),
       page.waitForResponse((res) => res.url().includes('/api/verifier/verify/batch/csv')),
-      page.click('button:has-text("Export CSV Report")'),
+      page.click('button:has-text("Download CSV")'),
     ]);
+
 
     const csvStatus = csvResponse.status();
     const suggestedFilename = download.suggestedFilename();

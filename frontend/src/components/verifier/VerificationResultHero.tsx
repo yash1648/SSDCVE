@@ -14,13 +14,14 @@ interface VerificationResultHeroProps {
 }
 
 const CHECK_LABELS: { key: keyof VerificationChecks; label: string }[] = [
-  { key: 'envelopeStructure', label: 'Complete file' },
-  { key: 'schemaConformance', label: 'Required details present' },
-  { key: 'issuerSignature', label: 'Issuer signature' },
-  { key: 'onChainAnchor', label: 'Independent record' },
-  { key: 'revocationStatus', label: 'Not withdrawn' },
-  { key: 'ipfsIntegrity', label: 'Stored copy intact' },
+  { key: 'envelopeStructure', label: 'File envelope integrity' },
+  { key: 'schemaConformance', label: 'Required details & schema' },
+  { key: 'ipfsIntegrity', label: 'Decentralized storage intact' },
+  { key: 'issuerSignature', label: 'Issuer digital signature' },
+  { key: 'onChainAnchor', label: 'On-chain Merkle anchor' },
+  { key: 'revocationStatus', label: 'Registry standing (not revoked)' },
 ];
+
 
 const formatUtc = (value: string | null | undefined): string => {
   if (!value) return 'Not recorded';
@@ -60,7 +61,7 @@ export const VerificationResultHero: React.FC<VerificationResultHeroProps> = ({
           <div>
             <dt className="text-xs text-muted-foreground">Credential number</dt>
             <dd className="font-mono tabular-nums font-semibold text-foreground">
-              {result.credentialNumber || 'Not recorded'}
+              <span>{result.credentialNumber || 'Not recorded'}</span>
             </dd>
           </div>
           <div>
@@ -72,12 +73,14 @@ export const VerificationResultHero: React.FC<VerificationResultHeroProps> = ({
             <dd className="flex flex-wrap items-center gap-2 text-foreground">
               <span className="font-semibold">{result.issuerName || 'Unknown issuer'}</span>
               {result.issuerVerified ? (
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
-                  <BadgeCheck className="h-4 w-4" aria-hidden />
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-status-verified bg-status-verified/10 border border-status-verified/30 px-2 py-0.5 rounded-full">
+                  <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
                   Verified issuer
                 </span>
               ) : (
-                <span className="text-xs font-medium text-muted-foreground">Unverified issuer</span>
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium text-muted-foreground bg-muted border border-border">
+                  Unverified issuer
+                </span>
               )}
             </dd>
           </div>
@@ -137,18 +140,39 @@ export const VerificationResultHero: React.FC<VerificationResultHeroProps> = ({
                 className="flex items-center gap-2.5 rounded-lg border border-border bg-background px-3 py-2.5"
               >
                 <span
-                  aria-hidden
+                  aria-hidden="true"
                   className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white ${
-                    passed ? 'bg-primary' : 'bg-destructive'
+                    passed ? 'bg-status-verified' : 'bg-status-tampered'
                   }`}
                 >
                   {passed ? <Check className="h-3.5 w-3.5" /> : <X className="h-3.5 w-3.5" />}
                 </span>
-                <GlossaryTerm term={key}>
-                  <span className="text-sm font-semibold text-foreground">{label}</span>
-                </GlossaryTerm>
-                <span className="sr-only">{passed ? 'passed' : 'failed'}</span>
-                <span aria-hidden className="ml-auto text-xs font-medium text-muted-foreground">
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                  <GlossaryTerm term={key}>
+                    <span className="text-sm font-semibold text-foreground">{label}</span>
+                  </GlossaryTerm>
+                  {key === 'issuerSignature' && (
+                    result.issuerVerified ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-status-verified/10 px-2 py-0.5 text-[10px] font-semibold text-status-verified border border-status-verified/30">
+                        <BadgeCheck className="h-3 w-3" aria-hidden="true" />
+                        Verified issuer
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground border border-border">
+                        Unverified issuer
+                      </span>
+                    )
+                  )}
+                </div>
+                <span className="sr-only">{passed ? 'Check passed' : 'Check failed'}</span>
+                <span
+                  aria-hidden="true"
+                  className={`ml-auto inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold border ${
+                    passed
+                      ? 'bg-status-verified/10 text-status-verified border-status-verified/30'
+                      : 'bg-status-tampered/10 text-status-tampered border-status-tampered/30'
+                  }`}
+                >
                   {passed ? 'Pass' : 'Fail'}
                 </span>
               </li>
@@ -156,6 +180,7 @@ export const VerificationResultHero: React.FC<VerificationResultHeroProps> = ({
           })}
         </ul>
       </div>
+
 
       <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
         <h3 className="text-sm font-bold text-foreground">Details shared by the holder</h3>
