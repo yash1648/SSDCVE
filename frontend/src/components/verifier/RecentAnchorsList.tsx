@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../ui/card';
 import { Skeleton } from '../ui/skeleton';
 import { verifierApi } from '../../lib/api';
-import type { RecentAnchor } from '../../types/verifier';
 import {
   Table,
   TableBody,
@@ -27,30 +27,21 @@ const formatUtc = (value: string): string => {
   );
 };
 
-// Latest records from the chain. Loads once on mount; an empty
-// result or a failed load shows a quiet empty state, never an error wall.
+// Latest records from the chain. Polls conservatively every 60s.
 export const RecentAnchorsList: React.FC = () => {
-  const [recent, setRecent] = useState<RecentAnchor[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const load = async () => {
-      try {
-        setRecent(await verifierApi.getRecentAnchors(20));
-      } catch {
-        setRecent([]);
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
-  }, []);
+  const { data: recent = [], isLoading: loading } = useQuery({
+    queryKey: ['recent-anchors', 20],
+    queryFn: () => verifierApi.getRecentAnchors(20),
+    staleTime: 30000,
+    refetchInterval: 60000,
+    retry: false,
+  });
 
   return (
     <Card>
       <CardHeader className="pb-3">
-        <CardTitle className="text-base">Recent anchors</CardTitle>
-        <CardDescription>Latest records from the public chain</CardDescription>
+        <CardTitle className="text-base font-semibold tracking-tight">Recent anchors</CardTitle>
+        <CardDescription>Latest records from the public blockchain registry</CardDescription>
       </CardHeader>
       <CardContent>
         {loading ? (
@@ -64,28 +55,35 @@ export const RecentAnchorsList: React.FC = () => {
             No recent records found.
           </div>
         ) : (
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Credential number</TableHead>
-                <TableHead>Issuer</TableHead>
-                <TableHead>Block</TableHead>
-                <TableHead>Time (UTC)</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {recent.map((r, i) => (
-                <TableRow key={`${r.credentialNumber}-${i}`}>
-                  <TableCell className="font-mono text-sm">{r.credentialNumber}</TableCell>
-                  <TableCell>{r.issuerName}</TableCell>
-                  <TableCell className="tabular-nums">{r.blockNumber ?? '-'}</TableCell>
-                  <TableCell className="tabular-nums">{formatUtc(r.anchoredAt)}</TableCell>
+          <div className="rounded-lg border border-border/80 overflow-hidden">
+            <Table>
+              <TableHeader>
+                <TableRow className="bg-muted/30">
+                  <TableHead className="text-xs uppercase tracking-wider font-semibold">Credential number</TableHead>
+                  <TableHead className="text-xs uppercase tracking-wider font-semibold">Issuer</TableHead>
+                  <TableHead className="text-xs uppercase tracking-wider font-semibold">Block</TableHead>
+                  <TableHead className="text-xs uppercase tracking-wider font-semibold">Time (UTC)</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              </TableHeader>
+              <TableBody>
+                {recent.map((r, i) => (
+                  <TableRow key={`${r.credentialNumber}-${i}`} className="hover:bg-muted/30 transition-colors">
+                    <TableCell className="font-mono text-xs font-semibold tabular-nums text-foreground">
+                      {r.credentialNumber}
+                    </TableCell>
+                    <TableCell className="text-sm font-medium">{r.issuerName}</TableCell>
+                    <TableCell className="tabular-nums font-mono text-xs text-muted-foreground">
+                      {r.blockNumber !== null ? `#${r.blockNumber}` : '-'}
+                    </TableCell>
+                    <TableCell className="tabular-nums text-xs text-muted-foreground">{formatUtc(r.anchoredAt)}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
         )}
       </CardContent>
     </Card>
   );
 };
+

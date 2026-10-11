@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { verifierApi } from '../lib/api';
 import { FileDropzone } from '../components/common/FileDropzone';
 import { VerificationResultHero } from '../components/verifier/VerificationResultHero';
@@ -12,13 +12,12 @@ import type { VerificationResult } from '../types';
 
 export const PublicVerifyPage: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [isVerifying, setIsVerifying] = useState(false);
   const [result, setResult] = useState<VerificationResult | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [manualId, setManualId] = useState('');
-
   const handleFileDrop = async (files: File[]) => {
     setSelectedFiles(files);
     if (files.length === 0) return;
@@ -39,6 +38,14 @@ export const PublicVerifyPage: React.FC = () => {
       setIsVerifying(false);
     }
   };
+
+  useEffect(() => {
+    const state = location.state as { file?: File } | null;
+    if (state?.file) {
+      handleFileDrop([state.file]);
+    }
+  }, [location.state]);
+
 
   const handleReset = () => {
     setResult(null);

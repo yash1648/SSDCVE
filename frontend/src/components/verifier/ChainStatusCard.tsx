@@ -1,28 +1,19 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Database } from 'lucide-react';
+import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Skeleton } from '../ui/skeleton';
 import { verifierApi } from '../../lib/api';
-import type { ChainStatus } from '../../types/verifier';
 
-// Live chain numbers. Loads once on mount; on failure the values
-// show a dash so public content never hard-fails on the API.
+// Live chain numbers. Polls conservatively every 60s to respect rate limits.
 export const ChainStatusCard: React.FC = () => {
-  const [status, setStatus] = useState<ChainStatus | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const load = async () => {
-      try {
-        setStatus(await verifierApi.getChainStatus());
-      } catch {
-        setStatus(null);
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
-  }, []);
+  const { data: status, isLoading: loading } = useQuery({
+    queryKey: ['chain-status'],
+    queryFn: verifierApi.getChainStatus,
+    staleTime: 30000,
+    refetchInterval: 60000,
+    retry: false,
+  });
 
   return (
     <Card>
@@ -41,20 +32,20 @@ export const ChainStatusCard: React.FC = () => {
           </div>
         ) : (
           <div className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-lg border border-border p-3">
-              <p className="text-xs font-medium uppercase text-muted-foreground">Chain id</p>
+            <div className="rounded-lg border border-border/80 bg-muted/20 p-3.5">
+              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Chain ID</p>
               <p className="mt-1 text-xl font-semibold tabular-nums text-foreground">
                 {status ? status.chainId : '-'}
               </p>
             </div>
-            <div className="rounded-lg border border-border p-3">
-              <p className="text-xs font-medium uppercase text-muted-foreground">Latest block</p>
-              <p className="mt-1 text-xl font-semibold tabular-nums text-foreground">
-                {status?.latestBlock ?? '-'}
+            <div className="rounded-lg border border-border/80 bg-muted/20 p-3.5">
+              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Latest block</p>
+              <p className="mt-1 text-xl font-semibold tabular-nums font-mono text-foreground">
+                {status?.latestBlock !== null && status?.latestBlock !== undefined ? `#${status.latestBlock}` : '-'}
               </p>
             </div>
-            <div className="rounded-lg border border-border p-3">
-              <p className="text-xs font-medium uppercase text-muted-foreground">Anchored count</p>
+            <div className="rounded-lg border border-border/80 bg-muted/20 p-3.5">
+              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Anchored count</p>
               <p className="mt-1 text-xl font-semibold tabular-nums text-foreground">
                 {status?.anchoredCount ?? '-'}
               </p>
@@ -65,3 +56,4 @@ export const ChainStatusCard: React.FC = () => {
     </Card>
   );
 };
+
