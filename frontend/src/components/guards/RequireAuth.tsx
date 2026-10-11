@@ -17,8 +17,9 @@ export const RequireAuth: React.FC<{ children?: React.ReactNode }> = ({ children
   }
 
   if (!isAuthenticated) {
-    const next = `${location.pathname}${location.search}`;
-    return <Navigate to={`/login?next=${encodeURIComponent(next)}`} replace />;
+    const search = location.search;
+    const next = search ? `${location.pathname}${search}` : null;
+    return <Navigate to={next ? `/login?next=${encodeURIComponent(next)}` : '/login'} replace />;
   }
 
   return children ? <>{children}</> : <Outlet />;

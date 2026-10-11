@@ -68,7 +68,7 @@ export const PublicVerifyPage: React.FC = () => {
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary uppercase tracking-wider mb-1">
             <ShieldCheck className="w-4 h-4" aria-hidden />
-            Public check
+            Verify Digital Credential
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Verify a certificate
