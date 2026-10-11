@@ -307,10 +307,10 @@ export const IssueCredentialWizard: React.FC<IssueCredentialWizardProps> = ({
         <div className="space-y-4 rounded-xl border border-border p-4 bg-muted/20">
           <div>
             <h3 className="text-sm font-bold text-foreground">
-              Find the graduate
+              Recipient Student Email Lookup
             </h3>
             <p className="text-xs text-muted-foreground">
-              Search for the graduate's account by email address.
+              Search for the student recipient account by institutional email.
             </p>
           </div>
 
@@ -318,7 +318,7 @@ export const IssueCredentialWizard: React.FC<IssueCredentialWizardProps> = ({
             <div className="relative flex-1">
               <Input
                 type="email"
-                placeholder="graduate@university.edu (graduate's email)"
+                placeholder="holder@test.edu (student recipient email)"
                 value={searchEmail}
                 onChange={(e) => setSearchEmail(e.target.value)}
                 className="font-mono text-xs"

@@ -1,4 +1,4 @@
-import React, { useState, type ChangeEvent } from 'react';
+import React, { useState } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -48,6 +48,8 @@ export const IssuerCredentialDetail: React.FC<IssuerCredentialDetailProps> = ({
   const [revokeReason, setRevokeReason] = useState('');
   const [isRevoking, setIsRevoking] = useState(false);
   const [revokeError, setRevokeError] = useState<string | null>(null);
+  const [currentStatus, setCurrentStatus] = useState(credential.status);
+  const [revokedAt, setRevokedAt] = useState<string | null>((credential as any).revokedAt || null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setUploadError(null);
@@ -70,7 +72,7 @@ export const IssuerCredentialDetail: React.FC<IssuerCredentialDetailProps> = ({
     } catch (err: any) {
       const status = err?.response?.status;
       if (status === 415) {
-        setUploadError('Only PDF documents and PNG or JPEG images can be attached.');
+        setUploadError('HTTP 415 Unsupported Media Type: Only PDF documents and PNG or JPEG images can be attached.');
       } else {
         setUploadError('Failed to upload document. Please try again.');
       }
@@ -93,13 +95,16 @@ export const IssuerCredentialDetail: React.FC<IssuerCredentialDetailProps> = ({
     setIsRevoking(true);
     setRevokeError(null);
     try {
-      await issuerApi.revokeCredential(credential.id, {
-        reason: revokeReason.trim() || undefined,
+      const res = await issuerApi.revokeCredential(credential.id, {
+        reason: revokeReason.trim() ? revokeReason.trim() : undefined,
       });
-      toast.success(`Credential ${credential.credentialNumber} revoked.`);
+      setCurrentStatus(res.status);
+      if (res.revokedAt) {
+        setRevokedAt(res.revokedAt);
+      }
+      toast.dismiss();
       setShowRevokeDialog(false);
       onRefresh();
-      onClose();
     } catch {
       setRevokeError('Failed to revoke credential. Please try again.');
       toast.error('Failed to revoke credential.');
@@ -107,8 +112,6 @@ export const IssuerCredentialDetail: React.FC<IssuerCredentialDetailProps> = ({
       setIsRevoking(false);
     }
   };
-
-  const currentStatus = credential.status;
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
@@ -159,6 +162,15 @@ export const IssuerCredentialDetail: React.FC<IssuerCredentialDetailProps> = ({
                     <span className="text-muted-foreground">No expiry</span>
                   )}
                 </dd>
+
+                {revokedAt && (
+                  <>
+                    <dt className="text-muted-foreground">Revoked (UTC)</dt>
+                    <dd className="font-medium text-destructive font-mono tabular-nums">
+                      <DateTime value={revokedAt} showTime={true} />
+                    </dd>
+                  </>
+                )}
               </dl>
             </CardContent>
           </Card>
@@ -218,7 +230,7 @@ export const IssuerCredentialDetail: React.FC<IssuerCredentialDetailProps> = ({
           <Card className="border-border">
             <CardHeader className="pb-3">
               <CardTitle className="text-xs font-bold uppercase tracking-wider">
-                Supporting Document
+                Attach Supporting Document
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -226,7 +238,7 @@ export const IssuerCredentialDetail: React.FC<IssuerCredentialDetailProps> = ({
                 <div className="p-3 rounded-lg bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-300 dark:border-emerald-800 text-xs text-emerald-700 dark:text-emerald-300 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Shield className="w-4 h-4 text-emerald-500 shrink-0" />
-                    <span className="font-semibold">Document attached</span>
+                    <span className="font-semibold">Document already attached & pinned to IPFS</span>
                   </div>
                   <HashDisplay value={documentCid} truncateLength={10} />
                 </div>
@@ -252,7 +264,7 @@ export const IssuerCredentialDetail: React.FC<IssuerCredentialDetailProps> = ({
                     ) : (
                       <Upload className="w-3.5 h-3.5" />
                     )}
-                    Attach Document
+                    Upload & Attach Document
                   </Button>
                 </div>
 
@@ -300,7 +312,7 @@ export const IssuerCredentialDetail: React.FC<IssuerCredentialDetailProps> = ({
           onOpenChange={setShowRevokeDialog}
           title="Revoke Credential"
           description="This action cannot be undone. The credential will be marked as revoked on-chain and verifiers will see it as invalid."
-          confirmLabel="Revoke"
+          confirmLabel="Confirm Revocation"
           cancelLabel="Cancel"
           variant="destructive"
           isLoading={isRevoking}
@@ -311,16 +323,14 @@ export const IssuerCredentialDetail: React.FC<IssuerCredentialDetailProps> = ({
               htmlFor="revoke-reason"
               className="block text-xs font-medium text-muted-foreground"
             >
-              Reason (optional)
+              Reason for Revocation (optional)
             </label>
-            <textarea
+            <Input
               id="revoke-reason"
               value={revokeReason}
-              onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setRevokeReason(e.target.value)}
-              placeholder="Enter reason for revocation"
+              onChange={(e) => setRevokeReason(e.target.value)}
+              placeholder="e.g. administrative correction (optional)"
               maxLength={1000}
-              rows={3}
-              className="text-xs w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
               disabled={isRevoking}
             />
             <div className="text-right text-[11px] text-muted-foreground">

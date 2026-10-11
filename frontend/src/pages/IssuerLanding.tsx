@@ -27,10 +27,10 @@ type IssuerTab = 'onboarding' | 'credentials' | 'issue' | 'keys' | 'activity';
 
 const tabFromPath = (pathname: string): IssuerTab => {
   const seg = pathname.replace(/^\/issuer\/?/, '');
-  if (seg === 'credentials/new') return 'issue';
+  if (seg === 'credentials/new' || seg === 'issue') return 'issue';
   if (seg === 'credentials') return 'credentials';
   if (seg === 'keys') return 'keys';
-  if (seg === 'verifications') return 'activity';
+  if (seg === 'verifications' || seg === 'activity') return 'activity';
   return 'onboarding';
 };
 
@@ -99,28 +99,32 @@ export const IssuerLanding: React.FC = () => {
     staleTime: 0,
   });
 
-  const openDocumentModal = useCallback((credId: string) => {
-    refetchCredentials();
-    issuerApi.getCredential(credId).then(setSelectedCredential);
-  }, [refetchCredentials]);
-
-  const handleRefetchCredentials = useCallback(() => {
-    refetchCredentials();
-    refetchVerifications();
-  }, [refetchCredentials, refetchVerifications]);
-
-  const handleCredentialRowClick = useCallback((credential: IssuerCredential) => {
-    issuerApi.getCredential(credential.id).then(setSelectedCredential);
-  }, []);
-
   const handleTabChange = useCallback((v: string) => {
     const tab = v as IssuerTab;
     setActiveTab(tab);
     navigate(pathFromTab(tab));
     if (tab === 'activity') {
-      refetchVerifications();
+      refetchVerifications({ cancelRefetch: true });
     }
   }, [navigate, refetchVerifications]);
+
+  const openDocumentModal = useCallback((credId: string) => {
+    refetchCredentials();
+    issuerApi.getCredential(credId).then(setSelectedCredential);
+  }, [refetchCredentials]);
+
+  const handleCredentialIssued = useCallback((_credential: IssuerCredential) => {
+    refetchCredentials();
+    handleTabChange('credentials');
+  }, [refetchCredentials, handleTabChange]);
+
+  const handleRefetchCredentials = useCallback(() => {
+    refetchCredentials();
+  }, [refetchCredentials]);
+
+  const handleCredentialRowClick = useCallback((credential: IssuerCredential) => {
+    issuerApi.getCredential(credential.id).then(setSelectedCredential);
+  }, []);
 
   // Credential Table Columns (inside component to access setSelectedCredential)
   const credentialColumns: Column<IssuerCredential>[] = [
@@ -219,9 +223,9 @@ export const IssuerLanding: React.FC = () => {
   if (isVerified) {
     tabs.push(
       { value: 'credentials', label: 'Credentials', icon: <FileText className="w-3.5 h-3.5" />, count: credentials.length },
-      { value: 'issue', label: 'Issue', icon: <PlusCircle className="w-3.5 h-3.5" /> },
+      { value: 'issue', label: 'Issue New Credential', icon: <PlusCircle className="w-3.5 h-3.5" /> },
       { value: 'keys', label: 'Keys', icon: <KeyRound className="w-3.5 h-3.5" /> },
-      { value: 'activity', label: 'Activity', icon: <Activity className="w-3.5 h-3.5" />, count: verifications.length }
+      { value: 'activity', label: 'Activity & Verifications', icon: <Activity className="w-3.5 h-3.5" />, count: verifications.length }
     );
   }
 
@@ -257,6 +261,7 @@ export const IssuerLanding: React.FC = () => {
               issuerProfile={issuerProfile}
               onRegistered={refetchProfile}
             />
+            {isVerified && <SigningKeysCard isVerifiedIssuer={true} />}
           </TabsContent>
 
           {/* Credentials Tab - Visible when verified */}
@@ -284,7 +289,7 @@ export const IssuerLanding: React.FC = () => {
           {isVerified && (
             <TabsContent value="issue" className="space-y-4">
               <IssueCredentialWizard
-                onSuccess={handleRefetchCredentials}
+                onSuccess={handleCredentialIssued}
                 onAttachDocument={openDocumentModal}
               />
             </TabsContent>
