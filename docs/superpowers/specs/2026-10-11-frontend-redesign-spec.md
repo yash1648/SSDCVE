@@ -134,7 +134,7 @@ All tokens are defined as valid space-separated HSL values to enable Tailwind CS
 - Quiet footer with UTC timestamp and protocol information.
 
 ### 3.2 Landing Page (`frontend/src/pages/LandingPage.tsx`)
-- **Interactive Verification Hero:** Above-the-fold hero pairing the value proposition with an instant drag-and-drop dropzone supporting `.json` credential files (up to 5MB, per `FileDropzone.tsx`).
+- **Interactive Verification Hero:** Above-the-fold hero pairing the value proposition with an instant drag-and-drop dropzone supporting `.json` credential files (up to 20MB default, per `FileDropzone.tsx`).
 - **Live Chain Metric Strip:** Real-time counter of anchored certificates and latest block timestamp.
   - **Polling Contract:** TanStack Query `staleTime: 30000`, `refetchInterval: 60000` (1-minute polling) to strictly respect backend `RateLimitFilter`. Zero-CLS skeletons during hydration.
 - **3-Step Custody Matrix:** Highlighting issuer signing, Merkle blockchain anchoring, and mathematical verification.
@@ -205,7 +205,7 @@ flowchart TD
 ### 5.2 Issuer Portal (`/issuer/*`)
 - **Accreditation Header & Keys:** Institution status banner + session signing keys card (`SigningKeysCard.tsx`).
 - **Issuance Wizard (`IssueCredentialWizard.tsx`):**
-  - Steps: Recipient UUID/Email lookup, Credential metadata & title, Dynamic claims builder, and optional document attachment (strict 5MB max, PDF/JSON, 415 validation).
+  - Steps: Recipient email lookup (`GET /api/issuer/holders?email=...`), Credential metadata & title, Dynamic claims builder, and optional document attachment (20MB default, PDF/PNG/JPEG with 415 validation).
   - Post-issue success dialog: Download Envelope (`.json`), Download Certificate (`.pdf`), Copy ID, and Shareable Wallet Link (`?add=<credentialId>`).
 - **Registry & Revocation:**
   - Searchable data table with status filters (`ACTIVE`, `REVOKED`).
@@ -288,7 +288,7 @@ Every endpoint in the backend is accounted for and mapped to its UI workflow:
 | `GET` | `/api/issuer/credentials/{id}` | `IssuerController` | `ISSUER, ADMIN` | §5.2 | Issued credential detail view |
 | `POST` | `/api/issuer/credentials/{id}/revoke` | `IssuerController` | `ISSUER, ADMIN` | §5.2 | Revoke credential dialog (optional reason) |
 | `GET` | `/api/issuer/verifications` | `IssuerController` | `ISSUER, ADMIN` | §5.2 | Issuer verification activity table |
-| `POST` | `/api/issuer/credentials/{id}/attach-document` | `IssuerController` | `ISSUER, ADMIN` | §5.2 | Upload attachment to credential |
+| `POST` | `/api/issuer/credentials/{id}/document` | `IssuerController` | `ISSUER, ADMIN` | §5.2 | Upload attachment to credential |
 | `POST` | `/api/verifier/verify` | `VerifierController` | Public | §3.3, §5.4 | File verification dropzone submission |
 | `GET` | `/api/verifier/verify/{credentialId}` | `VerifierController` | Public | §3.3, §5.4 | Verify by credential ID route |
 | `POST` | `/api/verifier/verify/batch` | `VerifierController` | Public | §3.3, §5.4 | Batch file upload verification submission |
