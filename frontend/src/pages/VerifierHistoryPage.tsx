@@ -51,6 +51,14 @@ export const VerifierHistoryPage: React.FC = () => {
           {h.credentialNumber || '-'}
         </span>
       ),
+      renderCard: (h) => (
+        <div className="flex items-center justify-between">
+          <span className="font-mono font-bold text-xs text-foreground tabular-nums">
+            {h.credentialNumber || '-'}
+          </span>
+          <VerificationStatusBadge status={h.result} size="sm" />
+        </div>
+      ),
     },
     {
       key: 'result',
@@ -66,6 +74,11 @@ export const VerifierHistoryPage: React.FC = () => {
           {h.reason || 'Verification passed'}
         </span>
       ),
+      renderCard: (h) => (
+        <p className="text-xs text-muted-foreground line-clamp-2" title={h.reason || ''}>
+          {h.reason || 'Verification passed'}
+        </p>
+      ),
     },
     {
       key: 'verifiedAt',
@@ -75,6 +88,11 @@ export const VerifierHistoryPage: React.FC = () => {
         <span title={h.verifiedAt || ''} className="text-xs text-muted-foreground tabular-nums whitespace-nowrap">
           {formatUtc(h.verifiedAt)}
         </span>
+      ),
+      renderCard: (h) => (
+        <div className="text-[11px] text-muted-foreground tabular-nums">
+          {formatUtc(h.verifiedAt)}
+        </div>
       ),
     },
   ];
@@ -97,7 +115,7 @@ export const VerifierHistoryPage: React.FC = () => {
         </p>
         <Error403 />
         <div className="flex justify-center">
-          <Button asChild variant="outline" size="sm" className="gap-2">
+          <Button asChild variant="outline" size="sm" className="gap-2 h-10 min-h-[44px] px-4 border-border/80 active:scale-[0.985] motion-reduce:active:scale-100">
             <Link to="/verifier">
               <ArrowLeft className="w-3.5 h-3.5" />
               Back to verifier workspace
@@ -116,17 +134,17 @@ export const VerifierHistoryPage: React.FC = () => {
             <History className="w-5 h-5 text-primary" />
             Verification History
           </h2>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-muted-foreground mt-0.5">
             Audited evaluations performed while signed into your verifier account.
           </p>
         </div>
-        <div role="alert" className="rounded-xl border border-destructive/30 bg-card p-6 text-center space-y-3">
-          <div className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-xl bg-muted">
-            <TriangleAlert className="h-5 w-5 text-destructive" />
+        <div role="alert" className="rounded-xl border border-status-tampered/30 bg-card p-6 text-center space-y-3">
+          <div className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-xl bg-status-tampered/10 text-status-tampered">
+            <TriangleAlert className="h-5 w-5" />
           </div>
           <p className="text-sm text-foreground font-medium">History could not be loaded.</p>
           <p className="text-xs text-muted-foreground">Please try again. If this keeps happening, sign in again.</p>
-          <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching} className="gap-2 h-9">
+          <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching} className="gap-2 h-10 min-h-[44px] px-4 border-border/80 active:scale-[0.985] motion-reduce:active:scale-100">
             <RefreshCw className={`w-3.5 h-3.5 ${isFetching ? 'animate-spin' : ''}`} />
             Retry
           </Button>
@@ -145,7 +163,7 @@ export const VerifierHistoryPage: React.FC = () => {
             <History className="w-5 h-5 text-primary" />
             Verification History
           </h2>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-muted-foreground mt-0.5">
             Audited evaluations performed while signed into your verifier account.
           </p>
         </div>
@@ -155,7 +173,7 @@ export const VerifierHistoryPage: React.FC = () => {
           size="sm"
           onClick={() => refetch()}
           disabled={isFetching}
-          className="gap-2 h-9"
+          className="gap-2 h-10 min-h-[44px] px-4 border-border/80 active:scale-[0.985] motion-reduce:active:scale-100"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${isFetching ? 'animate-spin' : ''}`} />
           Refresh History
@@ -163,22 +181,28 @@ export const VerifierHistoryPage: React.FC = () => {
       </div>
 
       {/* Filter Bar */}
-      <div className="flex items-center gap-3 p-3 bg-card border border-border rounded-xl">
-        <label htmlFor="history-outcome-filter" className="text-xs text-muted-foreground font-medium">Outcome:</label>
-        <select
-          id="history-outcome-filter"
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          className="h-8 text-xs bg-background border border-border rounded-lg px-2.5 text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
-        >
-          {statuses.map((s) => (
-            <option key={s} value={s}>
-              {s === 'ALL' ? 'All Outcomes' : s}
-            </option>
-          ))}
-        </select>
-        <div className="ml-auto text-xs text-muted-foreground tabular-nums">
-          Showing {filteredHistory.length} of {history.length} records
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 bg-card border border-border/80 rounded-xl shadow-xs">
+        <div className="flex items-center gap-3">
+          <label htmlFor="history-outcome-filter" className="text-xs text-muted-foreground font-semibold whitespace-nowrap">
+            Outcome:
+          </label>
+          <select
+            id="history-outcome-filter"
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            className="h-10 min-h-[44px] text-xs font-medium bg-background border border-border/80 rounded-lg px-3 text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-colors cursor-pointer"
+            aria-label="Filter verification history by outcome status"
+          >
+            {statuses.map((s) => (
+              <option key={s} value={s}>
+                {s === 'ALL' ? 'All Outcomes' : s}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="text-xs text-muted-foreground tabular-nums font-medium sm:ml-auto">
+          Showing <span className="font-semibold text-foreground">{filteredHistory.length}</span> of{' '}
+          <span className="font-semibold text-foreground">{history.length}</span> records
         </div>
       </div>
 
@@ -196,7 +220,7 @@ export const VerifierHistoryPage: React.FC = () => {
 
       {isEmpty && (
         <div className="flex justify-center">
-          <Button asChild size="sm" className="gap-2">
+          <Button asChild size="sm" className="gap-2 h-10 min-h-[44px] px-4 active:scale-[0.985] motion-reduce:active:scale-100">
             <Link to="/verifier">
               <ArrowLeft className="w-3.5 h-3.5" />
               Check a certificate
