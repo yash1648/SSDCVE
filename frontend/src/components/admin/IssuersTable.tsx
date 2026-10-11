@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { DataTable, type Column } from '../common/DataTable';
 import { DateTime } from '../common/DateTime';
 import { Button } from '../ui/button';
-import { CheckCircle2, Clock, Check } from 'lucide-react';
+import { CheckCircle2, Clock, Check, Loader2 } from 'lucide-react';
 import { adminApi } from '../../lib/api';
 import { toast } from 'sonner';
 import type { AdminIssuerResponse } from '../../types';
@@ -40,7 +40,7 @@ export const IssuersTable: React.FC<IssuersTableProps> = ({ issuers, onRefresh, 
       accessor: (issuer) =>
         issuer.verified ? (
           <span
-            className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary px-2.5 py-0.5 text-xs font-medium"
+            className="inline-flex items-center gap-1.5 rounded-full border border-status-verified/30 bg-status-verified/10 text-status-verified px-2.5 py-0.5 text-xs font-medium"
             role="status"
             aria-label="Verified"
           >
@@ -49,9 +49,9 @@ export const IssuersTable: React.FC<IssuersTableProps> = ({ issuers, onRefresh, 
           </span>
         ) : (
           <span
-            className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 text-accent px-2.5 py-0.5 text-xs font-medium"
+            className="inline-flex items-center gap-1.5 rounded-full border border-status-expired/30 bg-status-expired/10 text-status-expired px-2.5 py-0.5 text-xs font-medium"
             role="status"
-            aria-label="Pending approval"
+            aria-label="Pending Approval"
           >
             <Clock className="w-3.5 h-3.5" />
             Pending Approval
@@ -82,10 +82,10 @@ export const IssuersTable: React.FC<IssuersTableProps> = ({ issuers, onRefresh, 
                 setVerifyingId(issuer.id);
                 try {
                   await adminApi.verifyIssuer(issuer.id);
-                  toast.success(`Institution "${issuer.name}" verified successfully.`);
+                  toast.success(`Institution "${issuer.name}" approved successfully.`);
                   onRefresh();
                 } catch (error) {
-                  const message = error instanceof Error ? error.message : 'Failed to verify institution.';
+                  const message = error instanceof Error ? error.message : 'Failed to approve institution.';
                   toast.error(message, { id: `verify-error-${issuer.id}` });
                 } finally {
                   setVerifyingId(null);
@@ -96,28 +96,13 @@ export const IssuersTable: React.FC<IssuersTableProps> = ({ issuers, onRefresh, 
             >
               {isVerifying ? (
                 <>
-                  <svg className="animate-spin w-3.5 h-3.5" viewBox="0 0 24 24" aria-hidden="true">
-                    <circle
-                      className="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                      fill="none"
-                    />
-                    <path
-                      className="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                    />
-                  </svg>
-                  Verifying
+                  <Loader2 className="animate-spin w-3.5 h-3.5" aria-hidden="true" />
+                  Approving...
                 </>
               ) : (
                 <>
                   <Check className="w-3.5 h-3.5" />
-                  Approve
+                  Approve Institution
                 </>
               )}
             </Button>

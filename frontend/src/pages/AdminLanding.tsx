@@ -139,11 +139,11 @@ export const AdminLanding: React.FC = () => {
             </TabsTrigger>
             <TabsTrigger value="users" className="gap-2 text-xs font-semibold">
               <Users className="w-3.5 h-3.5" />
-              User Directory
+              User Directory & Roles
             </TabsTrigger>
             <TabsTrigger value="audit" className="gap-2 text-xs font-semibold">
               <Activity className="w-3.5 h-3.5" />
-              Verification Audit
+              Global Verification Audit
             </TabsTrigger>
           </TabsList>
 
@@ -153,7 +153,7 @@ export const AdminLanding: React.FC = () => {
 
           <TabsContent value="issuers" className="space-y-4">
             <div>
-              <h3 className="text-lg font-semibold text-foreground">Institutions waiting for review</h3>
+              <h3 className="text-lg font-semibold text-foreground">Institution Issuers Queue</h3>
               <p className="text-xs text-muted-foreground">
                 Approve institutions so they can start issuing certificates.
               </p>
@@ -163,7 +163,7 @@ export const AdminLanding: React.FC = () => {
 
           <TabsContent value="users" className="space-y-4">
             <div>
-              <h3 className="text-lg font-semibold text-foreground">Accounts</h3>
+              <h3 className="text-lg font-semibold text-foreground">User Directory & Role Promotion</h3>
               <p className="text-xs text-muted-foreground">
                 Grant staff accounts the ability to register an institution.
               </p>
@@ -173,7 +173,7 @@ export const AdminLanding: React.FC = () => {
 
           <TabsContent value="audit" className="space-y-4">
             <div>
-              <h3 className="text-lg font-semibold text-foreground">Checking activity</h3>
+              <h3 className="text-lg font-semibold text-foreground">Global Verification Audit Log</h3>
               <p className="text-xs text-muted-foreground">
                 Every certificate check performed across the platform.
               </p>

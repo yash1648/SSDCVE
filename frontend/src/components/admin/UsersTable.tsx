@@ -22,7 +22,7 @@ export const UsersTable: React.FC<UsersTableProps> = ({ users, onRefresh, isLoad
       header: 'Email',
       sortable: true,
       accessor: (user) => (
-        <span className="text-muted-foreground text-xs font-mono tabular-nums">{user.email}</span>
+        <span className="text-muted-foreground text-xs">{user.email}</span>
       ),
     },
     {
@@ -39,12 +39,15 @@ export const UsersTable: React.FC<UsersTableProps> = ({ users, onRefresh, isLoad
       sortable: true,
       accessor: (user) => {
         const isAdmin = user.role === 'ADMIN';
+        const isIssuer = user.role === 'ISSUER';
         return (
           <span
-            className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+            className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-mono font-medium ${
               isAdmin
                 ? 'border-primary/30 bg-primary/10 text-primary'
-                : 'border-accent/30 bg-accent/10 text-accent'
+                : isIssuer
+                  ? 'border-status-verified/30 bg-status-verified/10 text-status-verified'
+                  : 'border-muted-foreground/30 bg-muted/20 text-muted-foreground'
             }`}
             role="status"
             aria-label={user.role}
@@ -65,7 +68,7 @@ export const UsersTable: React.FC<UsersTableProps> = ({ users, onRefresh, isLoad
       header: 'Actions',
       className: 'text-right',
       accessor: (user) => {
-        if (user.role === 'ADMIN') return null;
+        if (user.role === 'ADMIN' || user.role === 'ISSUER') return null;
         const isPromoting = promotingId === user.id;
         return (
           <div className="flex justify-end">
@@ -93,12 +96,12 @@ export const UsersTable: React.FC<UsersTableProps> = ({ users, onRefresh, isLoad
               {isPromoting ? (
                 <>
                   <Loader2 className="animate-spin w-3.5 h-3.5" aria-hidden="true" />
-                  Promoting
+                  Promoting...
                 </>
               ) : (
                 <>
                   <UserCheck className="w-3.5 h-3.5" />
-                  Promote to Issuer
+                  Make Issuer
                 </>
               )}
             </Button>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Skeleton } from '../ui/skeleton';
-import { Users, Building2, Clock, Activity } from 'lucide-react';
+import { Users, Building2, ShieldAlert, Activity, ShieldCheck } from 'lucide-react';
 import type { AdminUserResponse, AdminIssuerResponse, AdminVerificationResponse } from '../../types';
 
 interface AdminStatsCardsProps {
@@ -30,7 +30,13 @@ export const AdminStatsCards: React.FC<AdminStatsCardsProps> = ({
   verifications,
   isLoading = false,
 }) => {
-  const pendingApprovalsCount = issuers.filter((i) => !i.verified).length;
+  const activeIssuersCount = issuers.filter((i) => i.verified).length;
+  const pendingIssuersCount = issuers.filter((i) => !i.verified).length;
+  const totalAccountsCount = users.length;
+  const totalVerificationsCount = verifications.length;
+  const tamperAlertsCount = verifications.filter(
+    (v) => (v as any).status === 'TAMPERED' || v.result === 'TAMPERED'
+  ).length;
 
   if (isLoading) {
     return (
@@ -45,70 +51,108 @@ export const AdminStatsCards: React.FC<AdminStatsCardsProps> = ({
 
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <Card className="border-border shadow-sm">
+      {/* 1. Active Issuers */}
+      <Card className="border-border shadow-sm hover:shadow-md transition-shadow">
         <CardHeader className="flex flex-row items-center justify-between pb-2">
           <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-            Total Users
+            Active Issuers
           </CardTitle>
-          <div className="w-8 h-8 rounded-lg bg-muted text-foreground flex items-center justify-center">
-            <Users className="w-4 h-4" />
-          </div>
-        </CardHeader>
-        <CardContent>
-          <div className="text-2xl font-bold text-foreground tabular-nums">{users.length}</div>
-          <p className="text-xs text-muted-foreground mt-1">
-            Accounts on the platform
-          </p>
-        </CardContent>
-      </Card>
-
-      <Card className="border-border shadow-sm">
-        <CardHeader className="flex flex-row items-center justify-between pb-2">
-          <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-            Total Institutions
-          </CardTitle>
-          <div className="w-8 h-8 rounded-lg bg-muted text-foreground flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-status-verified/10 text-status-verified flex items-center justify-center">
             <Building2 className="w-4 h-4" />
           </div>
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold text-foreground tabular-nums">{issuers.length}</div>
+          <div className="text-2xl font-bold text-foreground tabular-nums">{activeIssuersCount}</div>
           <p className="text-xs text-muted-foreground mt-1">
-            Institutions, approved and waiting
+            {pendingIssuersCount > 0
+              ? `${pendingIssuersCount} pending verification`
+              : 'All institutions verified'}
           </p>
         </CardContent>
       </Card>
 
-      <Card className="border-border shadow-sm">
+      {/* 2. Total Accounts */}
+      <Card className="border-border shadow-sm hover:shadow-md transition-shadow">
         <CardHeader className="flex flex-row items-center justify-between pb-2">
           <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-            Pending Approvals
+            Total Accounts
           </CardTitle>
-          <div className="w-8 h-8 rounded-lg bg-muted text-foreground flex items-center justify-center">
-            <Clock className="w-4 h-4" />
+          <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+            <Users className="w-4 h-4" />
           </div>
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold text-accent tabular-nums">{pendingApprovalsCount}</div>
+          <div className="text-2xl font-bold text-foreground tabular-nums">{totalAccountsCount}</div>
           <p className="text-xs text-muted-foreground mt-1">
-            Institutions waiting for review
+            Registered platform accounts
           </p>
         </CardContent>
       </Card>
 
-      <Card className="border-border shadow-sm">
+      {/* 3. Total Verifications */}
+      <Card className="border-border shadow-sm hover:shadow-md transition-shadow">
         <CardHeader className="flex flex-row items-center justify-between pb-2">
           <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-            Total Checks
+            Total Verifications
           </CardTitle>
           <div className="w-8 h-8 rounded-lg bg-muted text-foreground flex items-center justify-center">
             <Activity className="w-4 h-4" />
           </div>
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold text-foreground tabular-nums">{verifications.length}</div>
+          <div className="text-2xl font-bold text-foreground tabular-nums">{totalVerificationsCount}</div>
           <p className="text-xs text-muted-foreground mt-1">
-            Certificate checks performed
+            Cryptographic checks performed
+          </p>
+        </CardContent>
+      </Card>
+
+      {/* 4. Tamper Alerts */}
+      <Card
+        className={`shadow-sm transition-shadow ${
+          tamperAlertsCount > 0
+            ? 'border-status-tampered/40 bg-status-tampered/5 hover:border-status-tampered/60'
+            : 'border-border hover:shadow-md'
+        }`}
+      >
+        <CardHeader className="flex flex-row items-center justify-between pb-2">
+          <CardTitle
+            className={`text-xs font-semibold uppercase tracking-wider ${
+              tamperAlertsCount > 0 ? 'text-status-tampered' : 'text-muted-foreground'
+            }`}
+          >
+            Tamper Alerts
+          </CardTitle>
+          <div
+            className={`w-8 h-8 rounded-lg flex items-center justify-center ${
+              tamperAlertsCount > 0
+                ? 'bg-status-tampered/15 text-status-tampered'
+                : 'bg-muted text-foreground'
+            }`}
+          >
+            {tamperAlertsCount > 0 ? (
+              <ShieldAlert className="w-4 h-4" />
+            ) : (
+              <ShieldCheck className="w-4 h-4" />
+            )}
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div
+            className={`text-2xl font-bold tabular-nums ${
+              tamperAlertsCount > 0 ? 'text-status-tampered' : 'text-foreground'
+            }`}
+          >
+            {tamperAlertsCount}
+          </div>
+          <p
+            className={`text-xs mt-1 ${
+              tamperAlertsCount > 0 ? 'text-status-tampered font-medium' : 'text-muted-foreground'
+            }`}
+          >
+            {tamperAlertsCount > 0
+              ? 'Cryptographic anomalies detected'
+              : 'Zero tampering detected'}
           </p>
         </CardContent>
       </Card>

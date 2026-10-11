@@ -7,12 +7,12 @@ import type { AdminVerificationResponse } from '../../types/admin';
 type VerificationStatus = AdminVerificationResponse['result'];
 
 const SEAL_CHIP: Record<VerificationStatus, { icon: React.ReactNode; label: string; tone: string }> = {
-  VALID: { icon: <ShieldCheck className="w-3.5 h-3.5" />, label: 'Valid', tone: 'bg-primary/5 text-primary border-primary/30' },
-  TAMPERED: { icon: <ShieldAlert className="w-3.5 h-3.5" />, label: 'Tampered', tone: 'bg-destructive/5 text-destructive border-destructive/30' },
-  REVOKED: { icon: <ShieldX className="w-3.5 h-3.5" />, label: 'Revoked', tone: 'bg-destructive/5 text-destructive border-destructive/30' },
-  EXPIRED: { icon: <Clock className="w-3.5 h-3.5" />, label: 'Expired', tone: 'bg-accent/5 text-accent border-accent/30' },
-  NOT_FOUND: { icon: <FileQuestion className="w-3.5 h-3.5" />, label: 'Not Found', tone: 'bg-muted/40 text-muted-foreground border-border' },
-  UNAVAILABLE: { icon: <WifiOff className="w-3.5 h-3.5" />, label: 'Unavailable', tone: 'bg-muted/40 text-muted-foreground border-border' },
+  VALID: { icon: <ShieldCheck className="w-3.5 h-3.5" />, label: 'Valid', tone: 'bg-status-verified/10 text-status-verified border-status-verified/30' },
+  TAMPERED: { icon: <ShieldAlert className="w-3.5 h-3.5" />, label: 'Tampered', tone: 'bg-status-tampered/10 text-status-tampered border-status-tampered/30' },
+  REVOKED: { icon: <ShieldX className="w-3.5 h-3.5" />, label: 'Revoked', tone: 'bg-status-revoked/10 text-status-revoked border-status-revoked/30' },
+  EXPIRED: { icon: <Clock className="w-3.5 h-3.5" />, label: 'Expired', tone: 'bg-status-expired/10 text-status-expired border-status-expired/30' },
+  NOT_FOUND: { icon: <FileQuestion className="w-3.5 h-3.5" />, label: 'Not Found', tone: 'bg-status-neutral/10 text-status-neutral border-status-neutral/30' },
+  UNAVAILABLE: { icon: <WifiOff className="w-3.5 h-3.5" />, label: 'Unavailable', tone: 'bg-status-neutral/10 text-status-neutral border-status-neutral/30' },
 };
 
 const ResultSealChip: React.FC<{ status: VerificationStatus }> = ({ status }) => {
@@ -46,12 +46,12 @@ export const VerificationsAuditTable: React.FC<VerificationsAuditTableProps> = (
       if (startDate) {
         const vDate = new Date(v.verifiedAt).getTime();
         const start = new Date(startDate).getTime();
-        if (vDate < start) return false;
+        if (!isNaN(vDate) && !isNaN(start) && vDate < start) return false;
       }
       if (endDate) {
         const vDate = new Date(v.verifiedAt).getTime();
         const end = new Date(endDate).getTime() + 86400000;
-        if (vDate > end) return false;
+        if (!isNaN(vDate) && !isNaN(end) && vDate > end) return false;
       }
       return true;
     });
