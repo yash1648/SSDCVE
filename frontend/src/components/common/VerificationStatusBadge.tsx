@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { Badge } from '../ui/badge';
 import type { VerificationStatus } from '../../types';
+import { cn } from '@/lib/utils';
 
 interface VerificationStatusBadgeProps {
   status: VerificationStatus | string;
@@ -33,70 +34,134 @@ export const VerificationStatusBadge: React.FC<VerificationStatusBadgeProps> = (
     lg: 'w-4 h-4',
   };
 
-  switch (status) {
+  const normalized = String(status || '').trim().toUpperCase();
+
+  switch (normalized) {
     case 'VALID':
+    case 'ACTIVE':
+    case 'APPROVED':
+    case 'VERIFIED':
       return (
         <Badge
           variant="outline"
-          className={`bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800 font-medium inline-flex items-center rounded-full ${sizeClasses[size]} ${className}`}
+          className={cn(
+            'bg-status-verified/10 text-status-verified border-status-verified/30 font-medium inline-flex items-center rounded-full',
+            sizeClasses[size],
+            className
+          )}
         >
-          <ShieldCheck className={`${iconSizes[size]} text-emerald-600 dark:text-emerald-400`} />
-          <span>VALID</span>
+          <ShieldCheck className={cn(iconSizes[size], 'text-status-verified shrink-0')} />
+          <span>{status}</span>
         </Badge>
       );
     case 'TAMPERED':
       return (
         <Badge
           variant="outline"
-          className={`bg-rose-50 text-rose-700 border-rose-300 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-800 font-medium inline-flex items-center rounded-full ${sizeClasses[size]} ${className}`}
+          className={cn(
+            'bg-status-tampered/10 text-status-tampered border-status-tampered/30 font-medium inline-flex items-center rounded-full',
+            sizeClasses[size],
+            className
+          )}
         >
-          <ShieldAlert className={`${iconSizes[size]} text-rose-600 dark:text-rose-400`} />
-          <span>TAMPERED</span>
+          <ShieldAlert className={cn(iconSizes[size], 'text-status-tampered shrink-0')} />
+          <span>{status}</span>
         </Badge>
       );
     case 'REVOKED':
       return (
         <Badge
           variant="outline"
-          className={`bg-orange-50 text-orange-700 border-orange-300 dark:bg-orange-950/40 dark:text-orange-400 dark:border-orange-800 font-medium inline-flex items-center rounded-full ${sizeClasses[size]} ${className}`}
+          className={cn(
+            'bg-status-revoked/10 text-status-revoked border-status-revoked/30 font-medium inline-flex items-center rounded-full',
+            sizeClasses[size],
+            className
+          )}
         >
-          <ShieldX className={`${iconSizes[size]} text-orange-600 dark:text-orange-400`} />
-          <span>REVOKED</span>
+          <ShieldX className={cn(iconSizes[size], 'text-status-revoked shrink-0')} />
+          <span>{status}</span>
         </Badge>
       );
     case 'EXPIRED':
       return (
         <Badge
           variant="outline"
-          className={`bg-amber-50 text-amber-700 border-amber-300 dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-800 font-medium inline-flex items-center rounded-full ${sizeClasses[size]} ${className}`}
+          className={cn(
+            'bg-status-expired/10 text-status-expired border-status-expired/30 font-medium inline-flex items-center rounded-full',
+            sizeClasses[size],
+            className
+          )}
         >
-          <Clock className={`${iconSizes[size]} text-amber-600 dark:text-amber-400`} />
-          <span>EXPIRED</span>
+          <Clock className={cn(iconSizes[size], 'text-status-expired shrink-0')} />
+          <span>{status}</span>
+        </Badge>
+      );
+    case 'PENDING':
+      return (
+        <Badge
+          variant="outline"
+          className={cn(
+            'bg-status-expired/10 text-status-expired border-status-expired/30 font-medium inline-flex items-center rounded-full',
+            sizeClasses[size],
+            className
+          )}
+        >
+          <Clock className={cn(iconSizes[size], 'text-status-expired shrink-0')} />
+          <span>{status}</span>
         </Badge>
       );
     case 'NOT_FOUND':
       return (
         <Badge
           variant="outline"
-          className={`bg-zinc-100 text-zinc-700 border-zinc-300 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700 font-medium inline-flex items-center rounded-full ${sizeClasses[size]} ${className}`}
+          className={cn(
+            'bg-status-neutral/10 text-status-neutral border-status-neutral/30 font-medium inline-flex items-center rounded-full',
+            sizeClasses[size],
+            className
+          )}
         >
-          <HelpCircle className={`${iconSizes[size]} text-zinc-500`} />
-          <span>NOT_FOUND</span>
+          <HelpCircle className={cn(iconSizes[size], 'text-status-neutral shrink-0')} />
+          <span>{status}</span>
         </Badge>
       );
     case 'UNAVAILABLE':
       return (
         <Badge
           variant="outline"
-          className={`bg-slate-100 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 font-medium inline-flex items-center rounded-full ${sizeClasses[size]} ${className}`}
+          className={cn(
+            'bg-status-neutral/10 text-status-neutral border-status-neutral/30 font-medium inline-flex items-center rounded-full',
+            sizeClasses[size],
+            className
+          )}
         >
-          <AlertTriangle className={`${iconSizes[size]} text-slate-500`} />
-          <span>UNAVAILABLE</span>
+          <AlertTriangle className={cn(iconSizes[size], 'text-status-neutral shrink-0')} />
+          <span>{status}</span>
+        </Badge>
+      );
+    case 'NEUTRAL':
+      return (
+        <Badge
+          variant="outline"
+          className={cn(
+            'bg-status-neutral/10 text-status-neutral border-status-neutral/30 font-medium inline-flex items-center rounded-full',
+            sizeClasses[size],
+            className
+          )}
+        >
+          <HelpCircle className={cn(iconSizes[size], 'text-status-neutral shrink-0')} />
+          <span>{status}</span>
         </Badge>
       );
     default:
       return (
-        <Badge variant="outline" className={`font-medium ${sizeClasses[size]} ${className}`}>
+        <Badge
+          variant="outline"
+          className={cn(
+            'bg-status-neutral/10 text-status-neutral border-status-neutral/30 font-medium inline-flex items-center rounded-full',
+            sizeClasses[size],
+            className
+          )}
+        >
           <span>{status}</span>
         </Badge>
       );
