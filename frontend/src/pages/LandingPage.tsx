@@ -84,27 +84,27 @@ export const LandingPage: React.FC = () => {
 
   return (
     <div className="relative isolate overflow-hidden">
-      {/* Subtle ambient radial background glow */}
+      {/* Primary ambient radial background glow */}
       <div
         className="pointer-events-none absolute inset-x-0 -top-40 -z-10 flex transform-gpu justify-center overflow-hidden blur-3xl"
         aria-hidden="true"
       >
-        <div className="aspect-[1108/632] w-[68rem] flex-none bg-gradient-to-tr from-primary/20 via-sky-500/15 to-indigo-500/20 opacity-40 dark:opacity-25" />
+        <div className="aspect-[1108/632] w-[68rem] flex-none bg-gradient-to-tr from-primary/25 via-sky-500/20 to-indigo-500/25 opacity-40 dark:opacity-30" />
       </div>
 
       {/* Modern micro-grid canvas overlay with radial fade */}
       <div
-        className="pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_top,white_10%,transparent_70%)] bg-[linear-gradient(to_right,hsl(var(--border)/0.35)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.35)_1px,transparent_1px)] bg-[size:32px_32px]"
+        className="pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_top,white_10%,transparent_75%)] bg-[linear-gradient(to_right,hsl(var(--border)/0.35)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.35)_1px,transparent_1px)] bg-[size:32px_32px]"
         aria-hidden="true"
       />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-16 sm:space-y-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-20 space-y-20 sm:space-y-24">
         {/* Hero: Two-column layout with value proposition and interactive Quick Check */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Column: Value proposition */}
           <div className="lg:col-span-7 space-y-6">
             {chainStatus && !statusError ? (
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-border/80 bg-background/80 backdrop-blur-md px-4 py-1.5 text-xs font-medium text-muted-foreground shadow-2xs hover:border-primary/40 transition-colors">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-border/80 bg-card/80 backdrop-blur-md px-4 py-1.5 text-xs font-medium text-muted-foreground shadow-2xs hover:border-primary/40 transition-colors">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -119,6 +119,7 @@ export const LandingPage: React.FC = () => {
                   ·
                 </span>
                 <span className="text-primary font-semibold hidden sm:inline-flex items-center gap-1">
+                  <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                   Active Anchor
                 </span>
               </div>
@@ -127,7 +128,7 @@ export const LandingPage: React.FC = () => {
             ) : null}
 
             <div className="space-y-4">
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-[1.08]">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight sm:tracking-tighter text-foreground leading-[1.08]">
                 Certificates you can{' '}
                 <span className="bg-gradient-to-r from-primary via-sky-400 to-indigo-500 bg-clip-text text-transparent">
                   verify in seconds.
@@ -141,15 +142,16 @@ export const LandingPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <Button
                 size="lg"
                 asChild
-                className="min-h-[44px] sm:min-h-[48px] px-6 text-sm font-semibold shadow-xs"
+                className="h-12 px-7 text-sm font-semibold shadow-xs hover:shadow-md active:scale-[0.985] motion-reduce:active:scale-100 gap-2"
               >
                 <Link to="/verify">
-                  <FileCheck2 className="h-4 w-4 mr-2" />
-                  Check a certificate
+                  <FileCheck2 className="h-4 w-4" aria-hidden="true" />
+                  <span>Check a certificate</span>
+                  <ArrowRight className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
                 </Link>
               </Button>
               {isAuthenticated && dashboard ? (
@@ -157,7 +159,7 @@ export const LandingPage: React.FC = () => {
                   size="lg"
                   variant="outline"
                   asChild
-                  className="min-h-[44px] sm:min-h-[48px] px-6 text-sm font-semibold"
+                  className="h-12 px-7 text-sm font-semibold border-border/80 bg-background/60 backdrop-blur-xs hover:bg-muted/50 active:scale-[0.985] motion-reduce:active:scale-100"
                 >
                   <Link to={dashboard}>Go to dashboard</Link>
                 </Button>
@@ -166,7 +168,7 @@ export const LandingPage: React.FC = () => {
                   size="lg"
                   variant="outline"
                   asChild
-                  className="min-h-[44px] sm:min-h-[48px] px-6 text-sm font-semibold"
+                  className="h-12 px-7 text-sm font-semibold border-border/80 bg-background/60 backdrop-blur-xs hover:bg-muted/50 active:scale-[0.985] motion-reduce:active:scale-100"
                 >
                   <Link to="/register">Create account</Link>
                 </Button>
@@ -174,37 +176,43 @@ export const LandingPage: React.FC = () => {
             </div>
 
             {/* Cryptographic Trust Pillars Strip */}
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-xs text-muted-foreground">
-              <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-status-verified shrink-0" />
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 pt-3 text-xs text-muted-foreground">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-muted/40 border border-border/60">
+                <CheckCircle2 className="w-3.5 h-3.5 text-status-verified shrink-0" aria-hidden="true" />
                 <span>100% Free Public Verification</span>
               </div>
-              <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-status-verified shrink-0" />
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-muted/40 border border-border/60">
+                <CheckCircle2 className="w-3.5 h-3.5 text-status-verified shrink-0" aria-hidden="true" />
                 <span>Ed25519 Signatures</span>
               </div>
-              <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-status-verified shrink-0" />
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-muted/40 border border-border/60">
+                <CheckCircle2 className="w-3.5 h-3.5 text-status-verified shrink-0" aria-hidden="true" />
                 <span>Decentralized IPFS Pinning</span>
               </div>
             </div>
           </div>
 
           {/* Right Column: Interactive Quick Check card */}
-          <div className="lg:col-span-5 w-full">
-            <div className="relative overflow-hidden rounded-2xl border border-border/90 bg-card/90 backdrop-blur-xl p-6 sm:p-7 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_32px_rgb(0,0,0,0.4)] transition-all hover:border-primary/40">
-              {/* Subtle top edge highlight line */}
+          <div className="lg:col-span-5 w-full relative">
+            {/* Ambient backlight glow for card */}
+            <div
+              className="pointer-events-none absolute -inset-2 -z-10 bg-gradient-to-tr from-primary/15 via-sky-500/10 to-indigo-500/15 rounded-3xl blur-2xl opacity-60 dark:opacity-40"
+              aria-hidden="true"
+            />
+
+            <div className="relative overflow-hidden rounded-3xl border border-border/90 bg-card/95 backdrop-blur-2xl p-6 sm:p-8 shadow-[0_12px_40px_rgb(0,0,0,0.06),0_1px_3px_rgb(0,0,0,0.02)] dark:shadow-[0_12px_40px_rgb(0,0,0,0.5),0_1px_3px_rgb(0,0,0,0.3)] transition-all hover:border-primary/50">
+              {/* Subtle top edge luminous highlight line */}
               <div
-                className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"
+                className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent"
                 aria-hidden="true"
               />
 
               <div className="mb-4">
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-primary bg-primary/10 border border-primary/20 px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-2">
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-primary bg-primary/10 border border-primary/20 px-3 py-1 rounded-full uppercase tracking-wider mb-2.5">
                   <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                   Instant Verification
                 </div>
-                <h2 className="text-lg font-bold tracking-tight text-foreground">
+                <h2 className="text-xl font-bold tracking-tight text-foreground">
                   Instant Certificate Check
                 </h2>
                 <p className="text-xs text-muted-foreground mt-0.5">
@@ -222,7 +230,7 @@ export const LandingPage: React.FC = () => {
 
                 <div className="relative flex items-center justify-center">
                   <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-border" />
+                    <div className="w-full border-t border-border/80" />
                   </div>
                   <span className="relative bg-card px-2.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                     or enter reference ID
@@ -238,12 +246,12 @@ export const LandingPage: React.FC = () => {
                       onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                         setManualId(e.target.value)
                       }
-                      className="font-mono text-xs tabular-nums min-h-[44px]"
+                      className="font-mono text-xs tabular-nums h-11"
                     />
                     <Button
                       type="submit"
                       disabled={!manualId.trim()}
-                      className="min-h-[44px] px-4 font-semibold text-xs shrink-0 gap-1.5"
+                      className="h-11 px-4 font-semibold text-xs shrink-0 gap-1.5 active:scale-[0.985] motion-reduce:active:scale-100"
                     >
                       <Search className="w-3.5 h-3.5" aria-hidden="true" />
                       Lookup
@@ -259,8 +267,12 @@ export const LandingPage: React.FC = () => {
         {showStrip && (
           <section
             aria-label="Latest registry records"
-            className="rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm p-5 sm:p-6 shadow-xs"
+            className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/85 backdrop-blur-md p-6 sm:p-7 shadow-xs"
           >
+            <div
+              className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent"
+              aria-hidden="true"
+            />
             {loading ? (
               <div
                 className="space-y-4 min-h-[140px] flex flex-col justify-center"
@@ -280,9 +292,10 @@ export const LandingPage: React.FC = () => {
             ) : (
               chainStatus && (
                 <div className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground pb-2 border-b border-border/60">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <span>
+                  <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground pb-3 border-b border-border/60">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                      <span className="flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-status-verified" aria-hidden="true" />
                         Certificates recorded:{' '}
                         <strong className="text-foreground tabular-nums font-semibold">
                           {chainStatus.anchoredCount}
@@ -293,7 +306,7 @@ export const LandingPage: React.FC = () => {
                       </span>
                       <span>
                         Chain record:{' '}
-                        <span className="font-mono text-xs px-2 py-0.5 rounded bg-muted/70 border border-border/70 text-foreground tabular-nums font-semibold">
+                        <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-muted/70 border border-border/70 text-foreground tabular-nums font-semibold">
                           #{chainStatus.chainId}
                         </span>
                       </span>
@@ -304,7 +317,7 @@ export const LandingPage: React.FC = () => {
                           </span>
                           <span>
                             Latest block:{' '}
-                            <span className="font-mono text-xs px-2 py-0.5 rounded bg-muted/70 border border-border/70 text-foreground tabular-nums font-semibold">
+                            <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-muted/70 border border-border/70 text-foreground tabular-nums font-semibold">
                               #{chainStatus.latestBlock}
                             </span>
                           </span>
@@ -324,13 +337,13 @@ export const LandingPage: React.FC = () => {
                       {recentAnchors.map((a) => (
                         <div
                           key={a.credentialNumber}
-                          className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 py-2.5 text-sm hover:bg-muted/30 px-2 rounded-lg transition-colors"
+                          className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 py-3 text-sm hover:bg-muted/40 px-3 rounded-xl transition-colors"
                         >
                           <div className="flex items-center gap-3">
-                            <span className="font-mono text-xs px-2 py-1 rounded bg-muted/60 border border-border/70 text-foreground tabular-nums font-semibold">
+                            <span className="font-mono text-xs px-2.5 py-1 rounded-md bg-muted/70 border border-border/80 text-foreground tabular-nums font-semibold">
                               {a.credentialNumber}
                             </span>
-                            <span className="text-muted-foreground text-xs sm:text-sm font-medium">
+                            <span className="text-foreground text-xs sm:text-sm font-medium">
                               {a.issuerName}
                             </span>
                           </div>
@@ -353,10 +366,10 @@ export const LandingPage: React.FC = () => {
         )}
 
         {/* 3-Step Custody Explainer */}
-        <section aria-label="How verification works" className="space-y-6">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
-              <Lock className="w-3.5 h-3.5" />
+        <section aria-label="How verification works" className="space-y-8">
+          <div className="space-y-1.5 text-center sm:text-left">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary px-2.5 py-1 rounded-full bg-primary/10 border border-primary/20">
+              <Lock className="w-3.5 h-3.5" aria-hidden="true" />
               Cryptographic Guarantees
             </div>
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
@@ -375,31 +388,44 @@ export const LandingPage: React.FC = () => {
                 title: 'Cryptographic Issue',
                 desc: 'Accredited institutions sign certificate payloads using their registered Ed25519 cryptographic keys, establishing undeniable authorship.',
                 icon: Award,
+                accentTone: 'via-sky-500/40',
+                badgeTone: 'bg-sky-500/10 text-sky-500 border-sky-500/20',
+                iconTone: 'group-hover:text-sky-500 group-hover:bg-sky-500/10 group-hover:border-sky-500/30',
               },
               {
                 step: '02',
                 title: 'Merkle Blockchain Anchor',
                 desc: 'Certificate hashes are bundled into cryptographic Merkle trees and anchored permanently to the distributed blockchain ledger.',
                 icon: Blocks,
+                accentTone: 'via-indigo-500/40',
+                badgeTone: 'bg-indigo-500/10 text-indigo-500 border-indigo-500/20',
+                iconTone: 'group-hover:text-indigo-500 group-hover:bg-indigo-500/10 group-hover:border-indigo-500/30',
               },
               {
                 step: '03',
                 title: 'Instant Mathematical Proof',
                 desc: 'Anyone can verify signature integrity, Merkle inclusion proofs, and registry revocation standing in milliseconds without intermediaries.',
                 icon: ShieldCheck,
+                accentTone: 'via-status-verified/40',
+                badgeTone: 'bg-status-verified/10 text-status-verified border-status-verified/20',
+                iconTone: 'group-hover:text-status-verified group-hover:bg-status-verified/10 group-hover:border-status-verified/30',
               },
             ].map((item) => (
               <div
                 key={item.step}
-                className="group relative overflow-hidden rounded-xl border border-border/90 bg-card/85 backdrop-blur-sm p-6 shadow-xs hover:border-primary/40 hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-4"
+                className="group relative overflow-hidden rounded-2xl border border-border/80 bg-card/90 backdrop-blur-sm p-6 shadow-xs hover:border-primary/50 hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-4"
               >
-                <div className="space-y-3">
+                <div
+                  className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent ${item.accentTone} to-transparent`}
+                  aria-hidden="true"
+                />
+                <div className="space-y-3.5">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold px-2 py-1 rounded bg-primary/10 text-primary border border-primary/20">
+                    <span className={`font-mono text-xs font-bold px-2.5 py-1 rounded-md border ${item.badgeTone}`}>
                       {item.step}
                     </span>
-                    <div className="w-9 h-9 rounded-lg bg-muted/60 border border-border/60 flex items-center justify-center text-muted-foreground group-hover:text-primary group-hover:bg-primary/10 group-hover:border-primary/30 transition-colors">
-                      <item.icon className="w-4.5 h-4.5" aria-hidden="true" />
+                    <div className={`w-10 h-10 rounded-xl bg-muted/60 border border-border/60 flex items-center justify-center text-muted-foreground ${item.iconTone} transition-colors shadow-2xs`}>
+                      <item.icon className="w-5 h-5" aria-hidden="true" />
                     </div>
                   </div>
                   <h3 className="text-base font-bold text-foreground tracking-tight">
@@ -415,17 +441,23 @@ export const LandingPage: React.FC = () => {
         </section>
 
         {/* Closing call */}
-        <section className="relative overflow-hidden rounded-2xl border border-border/90 bg-gradient-to-b from-card via-card to-card/70 p-6 sm:p-10 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <section className="relative overflow-hidden rounded-3xl border border-border/90 bg-gradient-to-b from-card via-card to-card/70 p-8 sm:p-12 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-8">
           <div
-            className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
+            className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"
             aria-hidden="true"
           />
+          {/* Subtle ambient light inside closing banner */}
+          <div
+            className="pointer-events-none absolute -right-20 -top-20 -z-10 aspect-[1108/300] w-[40rem] bg-gradient-to-r from-primary/15 via-sky-500/10 to-indigo-500/15 opacity-40 dark:opacity-25 blur-3xl"
+            aria-hidden="true"
+          />
+
           <div className="space-y-2 max-w-xl">
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary px-2.5 py-1 rounded-full bg-primary/10 border border-primary/20">
+              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
               Sovereign Digital Verification
             </div>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-foreground">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
               Hold a certificate to verify?
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
@@ -436,11 +468,12 @@ export const LandingPage: React.FC = () => {
           <Button
             size="lg"
             asChild
-            className="min-h-[44px] sm:min-h-[48px] px-6 text-sm font-semibold shrink-0 shadow-xs"
+            className="h-12 px-7 text-sm font-semibold shrink-0 shadow-xs hover:shadow-md active:scale-[0.985] motion-reduce:active:scale-100 gap-2"
           >
             <Link to="/verify">
-              <FileCheck2 className="h-4 w-4 mr-2" />
-              Check a certificate
+              <FileCheck2 className="h-4 w-4" aria-hidden="true" />
+              <span>Check a certificate</span>
+              <ArrowRight className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
             </Link>
           </Button>
         </section>
