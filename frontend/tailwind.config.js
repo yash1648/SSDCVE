@@ -50,6 +50,13 @@ export default {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
         },
+        status: {
+          verified: 'hsl(var(--status-verified))',
+          tampered: 'hsl(var(--status-tampered))',
+          revoked: 'hsl(var(--status-revoked))',
+          expired: 'hsl(var(--status-expired))',
+          neutral: 'hsl(var(--status-neutral))',
+        },
       },
       borderRadius: {
         lg: 'var(--radius)',
