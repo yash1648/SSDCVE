@@ -147,7 +147,7 @@ export const HolderLanding: React.FC = () => {
           </label>
           <form onSubmit={handleAddById} className="flex gap-2">
             <Input
-              placeholder="Enter the credential ID shared by your institution…"
+              placeholder="Enter credential ID shared by your institution…"
               value={addCredentialInput}
               onChange={(e) => {
                 setAddCredentialInput(e.target.value);
@@ -160,7 +160,7 @@ export const HolderLanding: React.FC = () => {
             <Button
               type="submit"
               disabled={isAddingWallet || !addCredentialInput.trim()}
-              className="gap-2 shrink-0 font-semibold text-xs h-9"
+              className="gap-2 shrink-0 font-semibold text-xs h-9 min-h-[36px]"
             >
               {isAddingWallet ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -223,7 +223,7 @@ export const HolderLanding: React.FC = () => {
           <EmptyState
             icon={Wallet}
             title="No Credentials Yet"
-            description="No credentials yet. Ask your institution to issue one, or add it below with its credential ID."
+            description="No credentials yet — ask your institution to issue one, or add it below with its credential ID."
             actionLabel="Add Credential"
             onAction={() => {
               const input = document.querySelector<HTMLInputElement>('input[placeholder*="credential ID"]');
@@ -238,7 +238,7 @@ export const HolderLanding: React.FC = () => {
               {filteredCredentials.map((c) => (
                 <div
                   key={c.credentialId}
-                  className="rounded-2xl border border-border bg-card p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4"
+                  className="rounded-2xl border border-border/80 bg-gradient-to-b from-card via-card to-card/95 p-5 shadow-xs hover:shadow-md hover:border-primary/40 transition-all duration-200 flex flex-col justify-between space-y-4"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-2">

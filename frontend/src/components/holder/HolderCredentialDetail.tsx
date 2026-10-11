@@ -35,8 +35,7 @@ export const HolderCredentialDetail: React.FC<HolderCredentialDetailProps> = ({
   const handleDownloadEnvelope = async () => {
     setDownloadingJson(true);
     try {
-      const filename = `credential-${credential.credentialNumber}.json`;
-      await holderApi.downloadEnvelope(credential.credentialId, filename);
+      const { filename } = await holderApi.downloadEnvelope(credential.credentialId);
       toast.success(`Downloaded ${filename}`);
     } catch {
       toast.error('Failed to download credential envelope.');
@@ -48,8 +47,7 @@ export const HolderCredentialDetail: React.FC<HolderCredentialDetailProps> = ({
   const handleDownloadCertificate = async () => {
     setDownloadingPdf(true);
     try {
-      const filename = `certificate-${credential.credentialNumber}.pdf`;
-      await holderApi.downloadCertificate(credential.credentialId, filename);
+      const { filename } = await holderApi.downloadCertificate(credential.credentialId);
       toast.success(`Downloaded ${filename}`);
     } catch {
       toast.error('Failed to download certificate PDF.');
@@ -90,7 +88,7 @@ export const HolderCredentialDetail: React.FC<HolderCredentialDetailProps> = ({
             variant="outline"
             size="sm"
             onClick={() => setQrOpen(!qrOpen)}
-            className="gap-2 h-9 text-xs"
+            className="gap-2 h-9 min-h-[36px] text-xs"
           >
             <QrCode className="w-4 h-4 text-primary" />
             {qrOpen ? 'Hide QR' : 'Share QR'}
@@ -100,7 +98,7 @@ export const HolderCredentialDetail: React.FC<HolderCredentialDetailProps> = ({
             size="sm"
             onClick={handleDownloadEnvelope}
             disabled={downloadingJson}
-            className="gap-2 text-xs font-semibold"
+            className="gap-2 text-xs font-semibold h-9 min-h-[36px]"
           >
             {downloadingJson ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
             Download JSON
@@ -109,7 +107,7 @@ export const HolderCredentialDetail: React.FC<HolderCredentialDetailProps> = ({
             size="sm"
             onClick={handleDownloadCertificate}
             disabled={downloadingPdf}
-            className="gap-2 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white"
+            className="gap-2 text-xs font-semibold h-9 min-h-[36px]"
           >
             {downloadingPdf ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
             Download Certificate PDF

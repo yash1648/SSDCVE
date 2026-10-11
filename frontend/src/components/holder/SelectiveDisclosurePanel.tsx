@@ -182,7 +182,7 @@ export const SelectiveDisclosurePanel: React.FC<SelectiveDisclosurePanelProps> =
                   variant="outline"
                   size="sm"
                   onClick={() => toggleClaim(key)}
-                  className={`text-xs h-7 px-2.5 gap-1.5 self-start sm:self-auto ${
+                  className={`text-xs h-8 min-h-[32px] px-2.5 gap-1.5 self-start sm:self-auto font-medium ${
                     isHidden
                       ? 'text-foreground hover:bg-muted'
                       : 'text-amber-600 hover:text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-900'
@@ -194,7 +194,7 @@ export const SelectiveDisclosurePanel: React.FC<SelectiveDisclosurePanelProps> =
                     </>
                   ) : (
                     <>
-                      <EyeOff className="w-3.5 h-3.5" /> Redact / Hide
+                      <EyeOff className="w-3.5 h-3.5" /> Hide Claim
                     </>
                   )}
                 </Button>
@@ -204,9 +204,9 @@ export const SelectiveDisclosurePanel: React.FC<SelectiveDisclosurePanelProps> =
         </div>
 
         {/* Live Verifier Preview */}
-        <div className="grid grid-cols-2 gap-4 pt-3 border-t">
-          <div className="p-3 bg-muted/30 rounded-lg border border-border/50">
-            <span className="font-semibold text-xs text-emerald-600 dark:text-emerald-400 block mb-1.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-border">
+          <div className="p-3 bg-muted/40 rounded-xl border border-border">
+            <span className="font-semibold text-xs text-primary block mb-1.5">
               Verifier Will See:
             </span>
             <ul className="space-y-1 text-xs text-foreground font-mono">
@@ -223,8 +223,8 @@ export const SelectiveDisclosurePanel: React.FC<SelectiveDisclosurePanelProps> =
               )}
             </ul>
           </div>
-          <div className="p-3 bg-muted/30 rounded-lg border border-border/50">
-            <span className="font-semibold text-xs text-rose-500 block mb-1.5">
+          <div className="p-3 bg-muted/40 rounded-xl border border-border">
+            <span className="font-semibold text-xs text-destructive block mb-1.5">
               Verifier Won't See:
             </span>
             <ul className="space-y-1 text-xs text-muted-foreground font-mono">

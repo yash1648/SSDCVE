@@ -18,6 +18,7 @@ interface AddToWalletModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSuccess: () => void;
+  initialCredentialId?: string;
 }
 
 const UUID_REGEX =
@@ -27,10 +28,17 @@ export const AddToWalletModal: React.FC<AddToWalletModalProps> = ({
   open,
   onOpenChange,
   onSuccess,
+  initialCredentialId = '',
 }) => {
-  const [credentialId, setCredentialId] = useState('');
+  const [credentialId, setCredentialId] = useState(initialCredentialId);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  React.useEffect(() => {
+    if (initialCredentialId) {
+      setCredentialId(initialCredentialId);
+    }
+  }, [initialCredentialId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -104,10 +112,11 @@ export const AddToWalletModal: React.FC<AddToWalletModalProps> = ({
               variant="outline"
               onClick={() => onOpenChange(false)}
               disabled={isSubmitting}
+              className="min-h-[36px]"
             >
               Cancel
             </Button>
-            <Button type="submit" disabled={isSubmitting} className="gap-2 font-semibold">
+            <Button type="submit" disabled={isSubmitting} className="gap-2 font-semibold min-h-[36px]">
               {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
               Add to Wallet
             </Button>

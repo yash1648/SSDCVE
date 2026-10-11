@@ -162,9 +162,7 @@ export const CredentialManageModal: React.FC<CredentialManageModalProps> = ({
         <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as typeof activeTab)}>
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="download">Download Files</TabsTrigger>
-            <TabsTrigger value="privacy">
-              <GlossaryTerm term="envelopeStructure">Selective Disclosure</GlossaryTerm>
-            </TabsTrigger>
+            <TabsTrigger value="privacy">Selective Disclosure</TabsTrigger>
             <TabsTrigger value="share">Share</TabsTrigger>
           </TabsList>
 
@@ -172,10 +170,10 @@ export const CredentialManageModal: React.FC<CredentialManageModalProps> = ({
           <TabsContent value="download" className="space-y-5 pt-3">
             <div>
               <h3 className="text-sm font-bold text-foreground">
-                Certificate files
+                Cryptographic Credentials & Documents
               </h3>
               <p className="text-xs text-muted-foreground">
-                The secure digital file and a printable PDF version of your certificate.
+                The cryptographically signed envelope file and official printable PDF certificate.
               </p>
             </div>
 
@@ -193,14 +191,14 @@ export const CredentialManageModal: React.FC<CredentialManageModalProps> = ({
                 <Button
                   onClick={() => download('envelope')}
                   disabled={downloadingJson}
-                  className="w-full gap-2 font-semibold text-xs h-9"
+                  className="w-full gap-2 font-semibold text-xs h-9 min-h-[36px]"
                 >
                   {downloadingJson ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
                     <Download className="h-4 w-4" />
                   )}
-                  Download file
+                  Download .json Envelope
                 </Button>
                 {downloadError && (
                   <div role="alert" className="flex items-center gap-1.5 text-xs text-destructive">
@@ -224,14 +222,14 @@ export const CredentialManageModal: React.FC<CredentialManageModalProps> = ({
                   variant="outline"
                   onClick={() => download('certificate')}
                   disabled={downloadingPdf}
-                  className="w-full gap-2 font-semibold text-xs h-9"
+                  className="w-full gap-2 font-semibold text-xs h-9 min-h-[36px]"
                 >
                   {downloadingPdf ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
                     <Download className="h-4 w-4" />
                   )}
-                  Download PDF
+                  Download .pdf Certificate
                 </Button>
                 {downloadError && (
                   <div role="alert" className="flex items-center gap-1.5 text-xs text-destructive">
@@ -252,7 +250,7 @@ export const CredentialManageModal: React.FC<CredentialManageModalProps> = ({
           <TabsContent value="privacy" className="space-y-4 pt-3">
             <div>
               <h3 className="text-sm font-bold text-foreground">
-                <GlossaryTerm term="envelopeStructure">Selective Disclosure</GlossaryTerm>
+                Student Privacy & Claim Disclosure
               </h3>
               <p className="text-xs text-muted-foreground">
                 Choose which details verifiers can see. Hidden details stay private, and the certificate stays verifiable.
@@ -312,7 +310,7 @@ export const CredentialManageModal: React.FC<CredentialManageModalProps> = ({
                 })}
 
                 {/* Verifier Will See vs Won't See */}
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 pt-2">
+                <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 pt-2">
                   <div className="space-y-1.5 rounded-xl border border-border p-3.5 text-xs bg-muted/50">
                     <div className="flex items-center gap-1.5 font-bold text-primary">
                       <Eye className="h-3.5 w-3.5" />
@@ -348,7 +346,7 @@ export const CredentialManageModal: React.FC<CredentialManageModalProps> = ({
                       )}
                     </ul>
                   </div>
-                </div>
+                </section>
 
                 <div className="pt-2 flex justify-end">
                   <Button
