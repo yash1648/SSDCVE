@@ -301,7 +301,7 @@ export const IssuerCredentialDetail: React.FC<IssuerCredentialDetailProps> = ({
               className="gap-1.5 text-xs h-8 font-semibold"
             >
               <Ban className="w-3.5 h-3.5" />
-              Revoke
+              Revoke Credential
             </Button>
           </div>
         </div>
@@ -329,7 +329,7 @@ export const IssuerCredentialDetail: React.FC<IssuerCredentialDetailProps> = ({
               id="revoke-reason"
               value={revokeReason}
               onChange={(e) => setRevokeReason(e.target.value)}
-              placeholder="e.g. administrative correction (optional)"
+              placeholder="e.g. Issued in error or administrative correction (optional)"
               maxLength={1000}
               disabled={isRevoking}
             />

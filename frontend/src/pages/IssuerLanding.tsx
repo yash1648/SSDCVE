@@ -256,12 +256,34 @@ export const IssuerLanding: React.FC = () => {
           </TabsList>
 
           {/* Onboarding Tab - Always visible */}
-          <TabsContent value="onboarding" className="space-y-4">
+          <TabsContent value="onboarding" className="space-y-6">
             <IssuerOnboardingCard
               issuerProfile={issuerProfile}
               onRegistered={refetchProfile}
             />
             {isVerified && <SigningKeysCard isVerifiedIssuer={true} />}
+            {isVerified && (
+              <div className="space-y-4 pt-2">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-base font-bold text-foreground">Recent Credentials</h3>
+                </div>
+                <DataTable
+                  data={credentials}
+                  columns={credentialColumns}
+                  isLoading={fetchingCredentials && credentials.length === 0}
+                  searchPlaceholder="Search credentials by title, number, or recipient..."
+                  emptyMessage="Nothing issued yet. Issue your first certificate from the Issue tab."
+                  emptyActionLabel="Issue Certificate"
+                  onEmptyAction={() => handleTabChange('issue')}
+                  searchFilter={(c, q) =>
+                    c.title.toLowerCase().includes(q) ||
+                    c.credentialNumber.toLowerCase().includes(q) ||
+                    c.subjectName.toLowerCase().includes(q)
+                  }
+                  onRowClick={handleCredentialRowClick}
+                />
+              </div>
+            )}
           </TabsContent>
 
           {/* Credentials Tab - Visible when verified */}

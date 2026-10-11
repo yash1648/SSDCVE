@@ -28,8 +28,11 @@ export const Error403: React.FC<Error403Props> = ({ currentRole }) => {
     <div className="mx-auto max-w-md py-16 px-4">
       <Card className="text-center">
         <CardHeader className="space-y-2">
-          <div className="mx-auto mb-2 inline-flex h-14 w-14 items-center justify-center rounded-xl bg-muted">
+          <div className="mx-auto mb-2 inline-flex h-14 w-14 items-center justify-center rounded-xl bg-destructive/10 text-destructive">
             <ShieldBan className="h-8 w-8" />
+          </div>
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-destructive/10 text-destructive border border-destructive/20 mx-auto">
+            403 Forbidden · Access Denied
           </div>
           <CardTitle className="text-2xl font-bold tracking-tight text-foreground">
             Access denied

@@ -183,9 +183,9 @@ export const CredentialManageModal: React.FC<CredentialManageModalProps> = ({
                   <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
                     <FileBadge className="h-5 w-5" />
                   </div>
-                  <h4 className="text-sm font-bold">Certificate file</h4>
+                  <h4 className="text-sm font-bold">Certificate file (Signed Envelope JSON)</h4>
                   <p className="text-xs text-muted-foreground">
-                    The secure digital file. Share it with employers so they can check it.
+                    Signed Envelope JSON. The secure digital file. Share it with employers so they can check it.
                   </p>
                 </div>
                 <Button
