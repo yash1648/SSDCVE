@@ -30,17 +30,21 @@ public class AuthController {
 
     private final AuthService authService;
     private final boolean cookieSecure;
+    private final String cookieSameSite;
     private final long refreshTokenTtlDays;
 
     public AuthController(
             AuthService authService,
             @Value("${ssdcve.auth.cookie-secure}")
             boolean cookieSecure,
+            @Value("${ssdcve.auth.cookie-same-site:Lax}")
+            String cookieSameSite,
             @Value("${ssdcve.auth.refresh-token-ttl-days}")
             long refreshTokenTtlDays) {
 
         this.authService = authService;
         this.cookieSecure = cookieSecure;
+        this.cookieSameSite = cookieSameSite;
         this.refreshTokenTtlDays = refreshTokenTtlDays;
     }
 
@@ -102,7 +106,7 @@ public class AuthController {
                         )
                         .httpOnly(true)
                         .secure(cookieSecure)
-                        .sameSite("Lax")
+                        .sameSite(cookieSameSite)
                         .maxAge(Duration.ZERO)
                         .path("/api/auth")
                         .build();
@@ -126,7 +130,7 @@ public class AuthController {
                         )
                         .httpOnly(true)
                         .secure(cookieSecure)
-                        .sameSite("Lax")
+                        .sameSite(cookieSameSite)
                         .maxAge(
                                 Duration.ofDays(
                                         refreshTokenTtlDays

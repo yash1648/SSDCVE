@@ -67,12 +67,18 @@ export const setOnAuthFailure = (cb: () => void) => {
   authFailureCallback = cb;
 };
 
-// Base URL: in browser dev environment, relative /api hits Vite proxy (backend has no CORS headers)
-const envBase = import.meta.env.VITE_API_BASE_URL;
+// Base URL: in browser dev environment, relative /api hits Vite proxy.
+// In production, VITE_API_BASE_URL can be e.g. "https://api.example.com" or "https://api.example.com/api".
+const rawEnvBase = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, '');
+const normalizedEnvBase = rawEnvBase
+  ? rawEnvBase.endsWith('/api')
+    ? rawEnvBase
+    : `${rawEnvBase}/api`
+  : '/api';
 const baseURL =
-  typeof window !== 'undefined' && (!envBase || envBase === 'http://localhost:6969')
+  typeof window !== 'undefined' && (!rawEnvBase || rawEnvBase === 'http://localhost:6969')
     ? '/api'
-    : (envBase || '/api');
+    : normalizedEnvBase;
 
 export const apiClient = axios.create({
   baseURL,

@@ -51,13 +51,18 @@ public class SecurityConfig {
 
         if (origins.contains("*")) {
             configuration.addAllowedOriginPattern("*");
+            // Never allow credentials alongside a wildcard origin pattern
+            configuration.setAllowCredentials(false);
         } else {
             configuration.setAllowedOrigins(origins);
+            configuration.setAllowCredentials(true);
         }
 
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
-        configuration.setAllowedHeaders(List.of("*"));
-        configuration.setAllowCredentials(true);
+        configuration.setAllowedHeaders(List.of(
+                "Authorization", "Content-Type", "Accept", "Origin", "X-Requested-With"
+        ));
+        configuration.setExposedHeaders(List.of("Content-Disposition"));
         configuration.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

@@ -74,8 +74,12 @@ public class RateLimitFilter extends OncePerRequestFilter {
         });
 
         if (bucket.count() > limit.maxRequests()) {
-
+            long retryAfterSeconds = Math.max(
+                    1L,
+                    (limit.windowMillis() - (now - bucket.windowStart())) / 1000L
+            );
             response.setStatus(429);
+            response.setHeader("Retry-After", String.valueOf(retryAfterSeconds));
             response.setContentType("application/json");
             response.getWriter().write(
                     "{\"error\":\"Too many requests\"}"
