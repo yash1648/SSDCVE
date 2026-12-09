@@ -74,13 +74,18 @@
   * {
     @apply border-border;
   }
+  html {
+    scroll-padding-top: 5rem;
+    overflow-x: hidden;
+  }
   body {
-    @apply bg-background text-foreground min-h-screen antialiased;
+    @apply bg-background text-foreground min-h-dvh antialiased overflow-x-hidden;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11", "rlig" 1, "calt" 1;
   }
 
-  button, [role="button"] {
+  button, a, [role="button"] {
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   @media (prefers-reduced-motion: reduce) {

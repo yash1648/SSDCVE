@@ -99,8 +99,8 @@ export function DataTable<T>({
   return (
     <div className={`space-y-4 ${className}`}>
       {searchFilter && (
-        <div className="flex items-center justify-between gap-4">
-          <div className="relative w-full max-w-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+          <div className="relative w-full sm:max-w-sm">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
               type="text"
@@ -110,7 +110,7 @@ export function DataTable<T>({
                 setSearchQuery(e.target.value);
                 setCurrentPage(1);
               }}
-              className="pl-9 h-9 text-sm"
+              className="pl-9 h-10 sm:h-9 text-sm"
             />
           </div>
           <div className="text-xs text-muted-foreground whitespace-nowrap">
@@ -119,7 +119,7 @@ export function DataTable<T>({
         </div>
       )}
 
-      <div className="rounded-xl border border-border bg-card overflow-hidden">
+      <div className={`${mobileCards ? 'hidden md:block ' : ''}rounded-xl border border-border/80 bg-card/95 overflow-x-auto shadow-xs`}>
         <Table aria-busy={isLoading || undefined}>
           <TableHeader>
             <TableRow className="bg-muted/40 hover:bg-muted/40">
@@ -156,16 +156,15 @@ export function DataTable<T>({
               ))
             ) : paginatedData.length === 0 ? (
               <TableRow>
-                <TableCell
-                  colSpan={columns.length}
-                  className="h-32 text-center text-sm text-muted-foreground flex flex-col items-center justify-center gap-3"
-                >
-                  <span>{emptyMessage}</span>
-                  {emptyActionLabel && onEmptyAction && (
-                    <Button variant="outline" size="sm" onClick={onEmptyAction} className="gap-2">
-                      {emptyActionLabel}
-                    </Button>
-                  )}
+                <TableCell colSpan={columns.length} className="h-32 text-center text-sm text-muted-foreground">
+                  <div className="flex flex-col items-center justify-center gap-3">
+                    <span>{emptyMessage}</span>
+                    {emptyActionLabel && onEmptyAction && (
+                      <Button variant="outline" size="sm" onClick={onEmptyAction} className="gap-2">
+                        {emptyActionLabel}
+                      </Button>
+                    )}
+                  </div>
                 </TableCell>
               </TableRow>
             ) : (
@@ -189,8 +188,8 @@ export function DataTable<T>({
         </Table>
       </div>
 
-      {/* Mobile card layout fallback */}
-      {mobileCards && columns.some((c) => c.renderCard) && (
+      {/* Mobile card layout fallback (custom renderCard or automatic column stack) */}
+      {mobileCards && (
         <div className="md:hidden space-y-3">
           {isLoading ? (
             [0, 1, 2].map((row) => (
@@ -202,42 +201,63 @@ export function DataTable<T>({
             ))
           ) : paginatedData.length === 0 ? (
             <div className="rounded-xl border border-dashed border-border p-8 text-center bg-card space-y-3">
-              <div className="text-muted-foreground">{emptyMessage}</div>
+              <div className="text-muted-foreground text-sm">{emptyMessage}</div>
               {emptyActionLabel && onEmptyAction && (
-                <Button variant="outline" size="sm" onClick={onEmptyAction} className="gap-2 mx-auto">
+                <Button variant="outline" size="sm" onClick={onEmptyAction} className="gap-2 mx-auto min-h-[44px]">
                   {emptyActionLabel}
                 </Button>
               )}
             </div>
           ) : (
-            paginatedData.map((item, index) => (
-              <div
-                key={(item as any).id || (item as any).credentialNumber || index}
-                className="rounded-xl border border-border bg-card p-4 space-y-2"
-                onClick={() => onRowClick && onRowClick(item)}
-                style={{ cursor: onRowClick ? 'pointer' : 'default' }}
-              >
-                {columns
-                  .filter((c) => c.renderCard)
-                  .map((col) => col.renderCard!(item))}
-              </div>
-            ))
+            paginatedData.map((item, index) => {
+              const customCards = columns.filter((c) => c.renderCard);
+              return (
+                <div
+                  key={(item as any).id || (item as any).credentialNumber || index}
+                  className={`rounded-xl border border-border/80 bg-card/95 p-4 space-y-2.5 shadow-2xs ${
+                    onRowClick ? 'cursor-pointer active:scale-[0.99] transition-transform' : ''
+                  }`}
+                  onClick={() => onRowClick && onRowClick(item)}
+                >
+                  {customCards.length > 0
+                    ? customCards.map((col) => (
+                        <React.Fragment key={col.key}>{col.renderCard!(item)}</React.Fragment>
+                      ))
+                    : columns.map((col) => {
+                        const value = col.accessor ? col.accessor(item) : (item as any)[col.key];
+                        if (!col.header) {
+                          return (
+                            <div key={col.key} className="pt-2 border-t border-border/50 flex justify-end">
+                              {value}
+                            </div>
+                          );
+                        }
+                        return (
+                          <div key={col.key} className="flex items-start justify-between gap-3 text-xs">
+                            <span className="text-muted-foreground font-medium shrink-0">{col.header}</span>
+                            <div className="text-right text-foreground min-w-0 break-words">{value}</div>
+                          </div>
+                        );
+                      })}
+                </div>
+              );
+            })
           )}
         </div>
       )}
 
       {totalPages > 1 && (
-        <div className="flex items-center justify-between px-2 pt-2 text-xs text-muted-foreground">
+        <div className="flex items-center justify-between px-1 pt-2 text-xs text-muted-foreground">
           <span>
             Page {currentPage} of {totalPages}
           </span>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <Button
               variant="outline"
               size="sm"
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="w-8 p-0"
+              className="h-11 w-11 md:h-9 md:w-9 p-0"
               aria-label="Previous page"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -247,7 +267,7 @@ export function DataTable<T>({
               size="sm"
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
-              className="w-8 p-0"
+              className="h-11 w-11 md:h-9 md:w-9 p-0"
               aria-label="Next page"
             >
               <ChevronRight className="w-4 h-4" />

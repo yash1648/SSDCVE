@@ -149,7 +149,7 @@ export const HolderLanding: React.FC = () => {
           <label className="text-xs font-semibold text-foreground">
             Add a certificate:
           </label>
-          <form onSubmit={handleAddById} className="flex gap-2">
+          <form onSubmit={handleAddById} className="flex flex-col sm:flex-row gap-2.5">
             <Input
               placeholder="Enter credential ID shared by your institution…"
               value={addCredentialInput}
@@ -157,14 +157,14 @@ export const HolderLanding: React.FC = () => {
                 setAddCredentialInput(e.target.value);
                 if (addError) setAddError(null);
               }}
-              className="font-mono text-xs flex-1 h-10"
+              className="font-mono text-xs flex-1 h-11 sm:h-10"
               aria-describedby={addError ? 'add-error' : undefined}
               aria-invalid={!!addError}
             />
             <Button
               type="submit"
               disabled={isAddingWallet || !addCredentialInput.trim()}
-              className="gap-2 shrink-0 font-semibold text-xs h-10 min-h-[40px] px-4"
+              className="gap-2 shrink-0 font-semibold text-xs h-11 sm:h-10 px-4 w-full sm:w-auto"
             >
               {isAddingWallet ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
@@ -199,7 +199,7 @@ export const HolderLanding: React.FC = () => {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as any)}
-              className="h-9 text-xs bg-background border border-border rounded-lg px-2.5 text-foreground focus:outline-none focus:ring-1 focus:ring-ring font-medium"
+              className="h-11 sm:h-9 text-xs bg-background border border-border rounded-lg px-2.5 text-foreground focus:outline-none focus:ring-1 focus:ring-ring font-medium flex-1 sm:flex-none"
             >
               <option value="ALL">All Credentials</option>
               <option value="ACTIVE">Active Only</option>
@@ -242,7 +242,7 @@ export const HolderLanding: React.FC = () => {
               {filteredCredentials.map((c) => (
                 <div
                   key={c.credentialId}
-                  className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/95 p-5 shadow-xs hover:shadow-md hover:border-primary/50 transition-all duration-200 flex flex-col justify-between space-y-4"
+                  className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/95 p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-primary/50 transition-all duration-200 motion-reduce:hover:translate-y-0 flex flex-col justify-between space-y-4"
                 >
                   <div
                     className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent"
@@ -285,12 +285,12 @@ export const HolderLanding: React.FC = () => {
 
                   {/* Actions Grid */}
                   <div className="space-y-2 pt-3 border-t border-border/60">
-                    <div className="grid grid-cols-3 gap-1.5">
+                    <div className="grid grid-cols-3 gap-2">
                       <Button
                         variant="outline"
                         size="sm"
                         onClick={() => setManageTarget({ cred: c, tab: 'privacy' })}
-                        className="text-xs h-8 px-2 gap-1 font-medium"
+                        className="text-xs h-11 sm:h-9 px-2 gap-1 font-medium"
                         title="Selective Disclosure"
                       >
                         <Lock className="w-3.5 h-3.5 shrink-0" />
@@ -300,7 +300,7 @@ export const HolderLanding: React.FC = () => {
                         variant="outline"
                         size="sm"
                         onClick={() => setManageTarget({ cred: c, tab: 'share' })}
-                        className="text-xs h-8 px-2 gap-1 font-medium"
+                        className="text-xs h-11 sm:h-9 px-2 gap-1 font-medium"
                       >
                         <QrCode className="w-3.5 h-3.5 shrink-0" />
                         Share
@@ -309,7 +309,7 @@ export const HolderLanding: React.FC = () => {
                         variant="outline"
                         size="sm"
                         onClick={() => setManageTarget({ cred: c, tab: 'download' })}
-                        className="text-xs h-8 px-2 gap-1 font-semibold"
+                        className="text-xs h-11 sm:h-9 px-2 gap-1 font-semibold"
                       >
                         <Download className="w-3.5 h-3.5 shrink-0" />
                         Files
@@ -325,7 +325,7 @@ export const HolderLanding: React.FC = () => {
                           onClick={() =>
                             setConfirmingRemoveId((prev) => ({ ...prev, [c.credentialId]: true }))
                           }
-                          className="w-full text-muted-foreground hover:text-destructive hover:bg-destructive/10 text-xs h-7 gap-1.5 transition-all duration-200"
+                          className="w-full text-muted-foreground hover:text-destructive hover:bg-destructive/10 text-xs h-11 sm:h-8 gap-1.5 transition-all duration-200"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                           Remove from wallet

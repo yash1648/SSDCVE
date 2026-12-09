@@ -98,9 +98,9 @@ export const LandingPage: React.FC = () => {
         aria-hidden="true"
       />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-20 space-y-20 sm:space-y-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-16 lg:py-20 space-y-12 sm:space-y-20">
         {/* Hero: Two-column layout with value proposition and interactive Quick Check */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
           {/* Left Column: Value proposition */}
           <div className="lg:col-span-7 space-y-6">
             {chainStatus && !statusError ? (
@@ -128,7 +128,7 @@ export const LandingPage: React.FC = () => {
             ) : null}
 
             <div className="space-y-4">
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight sm:tracking-tighter text-foreground leading-[1.08]">
+              <h1 className="font-display text-[1.875rem] leading-[1.12] sm:text-5xl lg:text-6xl font-extrabold tracking-tight sm:tracking-tighter text-foreground sm:leading-[1.08]">
                 Certificates you can{' '}
                 <span className="bg-gradient-to-r from-primary via-sky-400 to-indigo-500 bg-clip-text text-transparent">
                   verify in seconds.
@@ -142,11 +142,11 @@ export const LandingPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 pt-2">
               <Button
                 size="lg"
                 asChild
-                className="h-12 px-7 text-sm font-semibold shadow-xs hover:shadow-md active:scale-[0.985] motion-reduce:active:scale-100 gap-2"
+                className="w-full sm:w-auto h-12 px-7 text-sm font-semibold shadow-xs hover:shadow-md active:scale-[0.985] motion-reduce:active:scale-100 gap-2"
               >
                 <Link to="/verify">
                   <FileCheck2 className="h-4 w-4" aria-hidden="true" />
@@ -159,7 +159,7 @@ export const LandingPage: React.FC = () => {
                   size="lg"
                   variant="outline"
                   asChild
-                  className="h-12 px-7 text-sm font-semibold border-border/80 bg-background/60 backdrop-blur-xs hover:bg-muted/50 active:scale-[0.985] motion-reduce:active:scale-100"
+                  className="w-full sm:w-auto h-12 px-7 text-sm font-semibold border-border/80 bg-background/60 backdrop-blur-xs hover:bg-muted/50 active:scale-[0.985] motion-reduce:active:scale-100"
                 >
                   <Link to={dashboard}>Go to dashboard</Link>
                 </Button>
@@ -168,7 +168,7 @@ export const LandingPage: React.FC = () => {
                   size="lg"
                   variant="outline"
                   asChild
-                  className="h-12 px-7 text-sm font-semibold border-border/80 bg-background/60 backdrop-blur-xs hover:bg-muted/50 active:scale-[0.985] motion-reduce:active:scale-100"
+                  className="w-full sm:w-auto h-12 px-7 text-sm font-semibold border-border/80 bg-background/60 backdrop-blur-xs hover:bg-muted/50 active:scale-[0.985] motion-reduce:active:scale-100"
                 >
                   <Link to="/register">Create account</Link>
                 </Button>
@@ -238,7 +238,7 @@ export const LandingPage: React.FC = () => {
                 </div>
 
                 <form onSubmit={handleManualLookup} className="space-y-2">
-                  <div className="flex gap-2">
+                  <div className="flex flex-col sm:flex-row gap-2">
                     <Input
                       type="text"
                       placeholder="e.g. 123e4567-e89b..."
@@ -251,7 +251,7 @@ export const LandingPage: React.FC = () => {
                     <Button
                       type="submit"
                       disabled={!manualId.trim()}
-                      className="h-11 px-4 font-semibold text-xs shrink-0 gap-1.5 active:scale-[0.985] motion-reduce:active:scale-100"
+                      className="h-11 px-4 font-semibold text-xs shrink-0 gap-1.5 w-full sm:w-auto active:scale-[0.985] motion-reduce:active:scale-100"
                     >
                       <Search className="w-3.5 h-3.5" aria-hidden="true" />
                       Lookup
@@ -441,7 +441,7 @@ export const LandingPage: React.FC = () => {
         </section>
 
         {/* Closing call */}
-        <section className="relative overflow-hidden rounded-3xl border border-border/90 bg-gradient-to-b from-card via-card to-card/70 p-8 sm:p-12 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-8">
+        <section className="relative overflow-hidden rounded-3xl border border-border/90 bg-gradient-to-b from-card via-card to-card/70 p-6 sm:p-10 lg:p-12 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6 sm:gap-8">
           <div
             className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"
             aria-hidden="true"
@@ -468,7 +468,7 @@ export const LandingPage: React.FC = () => {
           <Button
             size="lg"
             asChild
-            className="h-12 px-7 text-sm font-semibold shrink-0 shadow-xs hover:shadow-md active:scale-[0.985] motion-reduce:active:scale-100 gap-2"
+            className="w-full sm:w-auto h-12 px-7 text-sm font-semibold shrink-0 shadow-xs hover:shadow-md active:scale-[0.985] motion-reduce:active:scale-100 gap-2"
           >
             <Link to="/verify">
               <FileCheck2 className="h-4 w-4" aria-hidden="true" />

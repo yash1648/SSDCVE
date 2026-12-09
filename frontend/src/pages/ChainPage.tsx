@@ -6,7 +6,7 @@ import { RecentAnchorsList } from '../components/verifier/RecentAnchorsList';
 // Public chain record: Etherscan/Linear-grade distributed ledger explorer.
 export const ChainPage: React.FC = () => {
   return (
-    <div className="relative isolate overflow-hidden min-h-[calc(100vh-4rem)]">
+    <div className="relative isolate overflow-hidden min-h-[calc(100dvh-4rem)]">
       {/* Ambient radial mesh glow */}
       <div
         className="pointer-events-none absolute inset-x-0 -top-40 -z-10 flex transform-gpu justify-center overflow-hidden blur-3xl"
@@ -21,7 +21,7 @@ export const ChainPage: React.FC = () => {
         aria-hidden="true"
       />
 
-      <div className="mx-auto max-w-6xl space-y-10 py-10 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl space-y-6 sm:space-y-10 py-6 sm:py-10 px-4 sm:px-6 lg:px-8">
         {/* Explorer Header */}
         <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-card/85 backdrop-blur-xl p-6 sm:p-8 shadow-xs">
           <div
@@ -36,7 +36,7 @@ export const ChainPage: React.FC = () => {
                 <span className="text-border" aria-hidden="true">·</span>
                 <span className="text-muted-foreground font-normal">EVM Calldata Caliber</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-foreground">
+              <h1 className="text-2xl sm:text-4xl font-display font-extrabold tracking-tight text-foreground">
                 Chain Record & Ledger Explorer
               </h1>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">

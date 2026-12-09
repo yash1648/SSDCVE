@@ -84,7 +84,7 @@ export const PublicVerifyPage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-5xl py-10 px-4 sm:px-6 space-y-8">
+    <div className="mx-auto max-w-5xl py-6 sm:py-10 px-4 sm:px-6 space-y-6 sm:space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/70 pb-6">
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold text-primary bg-primary/10 border border-primary/20 mb-2">
@@ -103,7 +103,7 @@ export const PublicVerifyPage: React.FC = () => {
           variant="outline"
           size="sm"
           onClick={() => navigate('/verify/batch')}
-          className="gap-2 h-9 self-start sm:self-auto font-semibold"
+          className="gap-2 min-h-[44px] sm:min-h-[36px] self-start sm:self-auto font-semibold"
         >
           <Layers className="w-4 h-4 text-primary" aria-hidden="true" />
           Batch check (many at once)

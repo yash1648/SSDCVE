@@ -83,9 +83,9 @@ export const Navbar: React.FC = () => {
               <span className="font-display font-bold tracking-tight text-foreground">SSDCVE</span>
             </Link>
 
-            {/* Ambient status pulse chip visible on sm+ screens */}
+            {/* Ambient status pulse chip visible on xl+ screens so tablet nav never crowds */}
             <div
-              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium border border-status-verified/20 bg-status-verified/10 text-status-verified select-none"
+              className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium border border-status-verified/20 bg-status-verified/10 text-status-verified select-none"
               role="status"
               aria-label="Registry Online · Merkle Anchored"
             >

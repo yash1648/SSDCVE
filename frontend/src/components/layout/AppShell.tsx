@@ -65,7 +65,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, title }) => {
   }, [mobileMenuOpen]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex overflow-hidden">
+    <div className="min-h-dvh bg-background text-foreground flex overflow-x-hidden">
       {/* Desktop Sidebar Rail */}
       <div className="hidden lg:block shrink-0">
         <Sidebar />

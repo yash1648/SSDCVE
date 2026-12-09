@@ -48,7 +48,7 @@ export const Topbar: React.FC<TopbarProps> = ({ onToggleMobileMenu, title }) => 
   }, [menuOpen]);
 
   return (
-    <header className="h-16 border-b border-border bg-background px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
+    <header className="h-16 border-b border-border/80 bg-background/85 backdrop-blur-md px-3 sm:px-6 flex items-center justify-between sticky top-0 z-30">
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
@@ -99,7 +99,7 @@ export const Topbar: React.FC<TopbarProps> = ({ onToggleMobileMenu, title }) => 
               variant="ghost"
               size="sm"
               onClick={logout}
-              className="gap-1.5 text-xs text-muted-foreground hover:text-foreground min-h-[44px] px-3 transition-all duration-200 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="hidden sm:inline-flex gap-1.5 text-xs text-muted-foreground hover:text-foreground min-h-[44px] px-3 transition-all duration-200 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               aria-label="Logout"
             >
               <LogOut className="w-3.5 h-3.5" />
