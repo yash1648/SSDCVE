@@ -10,9 +10,8 @@ COPY backend/mvnw backend/pom.xml ./
 
 RUN chmod +x ./mvnw && ./mvnw dependency:go-offline -B || true
 
-# Copy source code and default keystore
+# Copy source code
 COPY backend/src/ src/
-COPY backend/keystore/ keystore/
 
 # Build production jar
 RUN ./mvnw clean package -DskipTests -B
@@ -28,9 +27,8 @@ WORKDIR /app
 # Prepare storage directories and ensure ownership
 RUN mkdir -p /app/keystore && chown -R ssdcve:ssdcve /app
 
-# Copy JAR and initial keystore from builder
+# Copy JAR from builder (keystore is created at runtime in /app/keystore)
 COPY --from=builder --chown=ssdcve:ssdcve /workspace/target/ssdcve-0.0.1-SNAPSHOT.jar /app/app.jar
-COPY --from=builder --chown=ssdcve:ssdcve /workspace/keystore/ssdcve.p12 /app/keystore/ssdcve.p12
 COPY --chown=ssdcve:ssdcve backend/docker-entrypoint.sh /app/docker-entrypoint.sh
 RUN chmod +x /app/docker-entrypoint.sh
 
