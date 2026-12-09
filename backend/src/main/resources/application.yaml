@@ -22,7 +22,7 @@ spring:
       max-request-size: 60MB
 
 server:
-  port: ${SERVER_PORT:6969}
+  port: ${PORT:${SERVER_PORT:6969}}
 
 ssdcve:
   keystore:
@@ -46,10 +46,13 @@ ssdcve:
     refresh-token-ttl-days: 7
     # Secure cookies are not sent by browsers over plain HTTP.
     # Set SSDCVE_COOKIE_SECURE=false for local development.
-    cookie-secure: ${SSDCVE_COOKIE_SECURE:true}
+    cookie-secure: ${SSDCVE_COOKIE_SECURE:false}
 
   swagger:
     enabled: true
+
+  cors:
+    allowed-origins: ${SSDCVE_CORS_ALLOWED_ORIGINS:*}
 
   batch-verification:
     max-files: 500

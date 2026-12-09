@@ -115,6 +115,11 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <!-- Local Postgres rejects TimeZone=Asia/Calcutta (the OS TZ on this
+                         machine); send Kolkata so the driver-set session time zone is valid. -->
+                    <jvmArguments>-Duser.timezone=Asia/Kolkata</jvmArguments>
+                </configuration>
             </plugin>
         </plugins>
     </build>

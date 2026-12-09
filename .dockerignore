@@ -1,0 +1,15 @@
+.git
+.gitignore
+.idea
+.claude
+.opencode
+.reticle
+.superpowers
+.tmp
+node_modules
+frontend/
+docs/
+backend/target/
+backend/.tmp/
+CREDENTIALS.md
+*.md
